@@ -1,0 +1,20 @@
+project = "z5rcnws7bz-eng/HemoDyn-Ai-v2"
+paper = "extension_paper_2/manuscript/main.tex"
+
+[[link]]
+table = "tab:holdout"
+source = "extension_paper_2/results/synthetic_holdout_thresholds.csv#/{row}/{col}"
+rows = { 1 = "0", 2 = "2", 3 = "3", 4 = "4", 5 = "6", 6 = "1", 7 = "5", 8 = "7" }
+cols = { 2 = "Accuracy", 3 = "Sensitivity", 4 = "Specificity", 5 = "Kappa", 6 = "ROC_AUC" }
+
+[[link]]
+table = "tab:tripod_subgroups"
+source = "extension_paper_2/results/tripod_ai_subgroup_audit.csv#/{row}/{col}"
+rows = { 1 = "0", 2 = "1", 3 = "2", 4 = "3" }
+cols = { 1 = "N", 2 = "PGML_RMSE_pct", 3 = "PGML_R2", 4 = "SRU50_Acc", 5 = "PGML50_Acc" }
+
+[[link]]
+table = "tab:jena"
+source = "extension_paper_2/results/jena_augmented_thresholds.csv#/{row}/{col}"
+rows = { 1 = "0", 2 = "2", 3 = "4", 4 = "6", 5 = "1", 6 = "5", 7 = "7" }
+cols = { 2 = "Accuracy", 3 = "Sensitivity", 4 = "Specificity", 5 = "Kappa", 6 = "ROC_AUC" }

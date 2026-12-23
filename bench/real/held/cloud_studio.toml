@@ -1,0 +1,18 @@
+project = "KaanBoge/cloud-studio"
+paper = "paper/main.tex"
+
+[nothing]
+"tab:resolution" = "grid sizes, no result file"
+
+# Cells 8,3 and 9,2 and 9,3 were interpolated in time, so the stored value differs in the last digit.
+# Two control rows (13 and 18) come from series that were not found by name.
+[[link]]
+table = "tab:endpoints"
+source = "paper/plot_series.json#/{cell}"
+cells = { "3,1" = "0/dense/100", "3,2" = "1/dense/100", "3,3" = "24/dense/100", "3,4" = "24/dense/60", "4,1" = "2/dense/100", "4,2" = "3/dense/100", "4,3" = "29/dense/100", "4,4" = "29/dense/60", "5,1" = "4/dense/100", "5,2" = "5/dense/100", "5,3" = "30/dense/100", "5,4" = "30/dense/60", "6,1" = "6/dense/100", "6,2" = "7/dense/100", "6,3" = "25/dense/100", "6,4" = "25/dense/60", "7,1" = "8/dense/100", "7,2" = "9/dense/100", "7,3" = "26/dense/100", "7,4" = "26/dense/60", "8,1" = "10/dense/100", "8,2" = "11/dense/100", "8,4" = "31/dense/60", "9,1" = "12/dense/100", "9,4" = "32/dense/60", "10,1" = "14/dense/100", "10,2" = "15/dense/100", "10,3" = "33/dense/100", "10,4" = "33/dense/60", "12,1" = "16/dense/100", "12,2" = "17/dense/100", "12,3" = "34/dense/100", "12,4" = "34/dense/60", "15,1" = "18/dense/100", "15,2" = "19/dense/100", "15,3" = "27/dense/100", "15,4" = "27/dense/60", "16,1" = "21/dense/100", "16,2" = "23/dense/100", "16,3" = "28/dense/100", "16,4" = "28/dense/60", "17,1" = "20/dense/100", "17,2" = "22/dense/100", "17,3" = "35/dense/100", "17,4" = "35/dense/60" }
+
+[[link]]
+table = "tab:hllc"
+source = "code/paper_20261026/validated_scalar_series_20261029.json#/{row}/{col}"
+rows = { 1 = "0", 2 = "1", 3 = "2" }
+cols = { 2 = "dense/100", 3 = "tracer/100", 4 = "fallback" }

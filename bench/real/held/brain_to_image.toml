@@ -1,0 +1,47 @@
+project = "harshit-goyal/brain-to-image"
+paper = "paper/main.tex"
+
+[nothing]
+"tab:architecture" = "layer sizes from the code"
+"tab:data" = "facts about the public dataset"
+
+[[link]]
+table = "tab:hyperparameters"
+source = "outputs/sub-01/config.json#/{cell}"
+cells = { "2,1" = "learning_rate", "3,1" = "epochs_requested", "4,1" = "temperature", "5,1" = "gradient_clip", "2,3" = "weight_decay", "3,3" = "dropout", "4,3" = "cosine_weight", "5,3" = "validation_fraction" }
+
+[[link]]
+table = "tab:retrieval"
+source = "outputs/sub-01/test_metrics.json#/metrics/{col}{row}"
+rows = { 1 = "top1", 2 = "top5", 3 = "top10" }
+cols = { 1 = "image_", 3 = "chance_image_", 4 = "shuffled_image_" }
+
+[[link]]
+table = "tab:seeds"
+source = "outputs/paper-analysis/seed-study.json#/runs/{row}/metrics/{col}"
+rows = { 1 = "0", 2 = "1", 3 = "2" }
+cols = { 1 = "image_top1", 2 = "image_top5", 3 = "image_top10", 4 = "median_rank" }
+
+[[link]]
+table = "tab:seeds"
+source = "outputs/paper-analysis/seed-study.json#/aggregate/{col[0]}/{col[1]}"
+rows = { 4 = "" }
+cols = { 1 = ["image_top1", "mean"], 2 = ["image_top5", "mean"], 3 = ["image_top10", "mean"], 4 = ["median_rank", "mean"], "1±" = ["image_top1", "sample_std"], "2±" = ["image_top5", "sample_std"], "3±" = ["image_top10", "sample_std"], "4±" = ["median_rank", "sample_std"] }
+
+[[link]]
+table = "tab:repetitions"
+source = "outputs/paper-analysis/robustness.json#/repetition_ablation/{row}/{col}"
+rows = { 1 = "4", 2 = "8", 3 = "20", 4 = "40", 5 = "80" }
+cols = { 1 = "image_top1", 2 = "image_top5", 3 = "image_top10", 4 = "median_rank", 5 = "mean_rank" }
+
+[[link]]
+table = "tab:crosssubject"
+source = "outputs/paper-analysis/robustness.json#/cross_subject/{row}/{col}"
+rows = { 1 = "1", 2 = "2", 3 = "3", 4 = "4", 5 = "5" }
+cols = { 1 = "image_top1", 2 = "image_top5", 3 = "image_top10", 4 = "median_rank" }
+
+[[link]]
+table = "tab:crosssubject"
+source = "outputs/paper-analysis/robustness.json#/cross_subject/{row}/{col}"
+rows = { 1 = "6", 2 = "7", 3 = "8", 4 = "9", 5 = "10" }
+cols = { 6 = "image_top1", 7 = "image_top5", 8 = "image_top10", 9 = "median_rank" }

@@ -1,0 +1,48 @@
+project = "Muhammad-Husnain-Khan/Intelligraph"
+paper = "report/main2.tex"
+
+[nothing]
+"main2.tex#1" = "names and roles"
+"main2.tex#9" = "names and roles"
+
+[[link]]
+table = "main2.tex#2"
+source = "tuning/results_chunking.csv#/{row}/{col}"
+rows = { 1 = "0", 2 = "1", 3 = "2" }
+cols = { 0 = "max_words", 1 = "overlap", 2 = "n_chunks", 3 = "precision@10", 4 = "query_ms" }
+
+[[link]]
+table = "main2.tex#3"
+source = "tuning/results_embeddings.csv#/{row}/{col}"
+rows = { 1 = "0", 2 = "1", 3 = "2" }
+cols = { 1 = "dim", 2 = "precision@10", 3 = "index_seconds" }
+
+[[link]]
+table = "main2.tex#4"
+source = "eval/k_sweep_summary.json#/3/{row}/{col}"
+rows = { 1 = "vector", 2 = "graph", 3 = "hybrid" }
+cols = { 1 = "precision", 2 = "recall", 3 = "f1", 4 = "recall@3", 5 = "mrr", 6 = "auc_roc" }
+
+[[link]]
+table = "main2.tex#5"
+source = "eval/k_sweep_summary.json#/5/{row}/{col}"
+rows = { 1 = "vector", 2 = "graph", 3 = "hybrid" }
+cols = { 1 = "precision", 2 = "recall", 3 = "f1", 4 = "recall@5", 5 = "mrr", 6 = "auc_roc" }
+
+[[link]]
+table = "main2.tex#6"
+source = "eval/k_sweep_summary.json#/10/{row}/{col}"
+rows = { 1 = "vector", 2 = "graph", 3 = "hybrid" }
+cols = { 1 = "precision", 2 = "recall", 3 = "f1", 4 = "recall@10", 5 = "mrr", 6 = "auc_roc" }
+
+[[link]]
+table = "main2.tex#7"
+source = "eval/k_sweep_summary.json#/{row}/hybrid/{col}"
+rows = { 1 = "3", 2 = "5", 3 = "10" }
+cols = { 1 = "precision", 2 = "recall", 3 = "mrr", 4 = "auc_roc" }
+
+[[link]]
+table = "main2.tex#8"
+source = "eval/bias_report.json#/by_source/{row}/hybrid/{col}"
+rows = { 1 = "en.wikipedia.org", 2 = "hosseinnejati.medium.com", 3 = "www.culinaryartsswitzerland.com", 4 = "www.ufone.com" }
+cols = { 1 = "n", 2 = "precision", 3 = "recall", 4 = "mrr", 5 = "auc_roc" }

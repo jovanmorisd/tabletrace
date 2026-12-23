@@ -1,0 +1,18 @@
+project = "Evaaaz/RTLRepairBench"
+paper = "paper/paper.tex"
+
+[nothing]
+"tab:mutations" = "counts of the dataset, not stored as results"
+"paper.tex#4" = "no numbers"
+
+[[link]]
+table = "tab:oracle"
+source = "artifacts/public/capability/frontier_oracle_flip.json#/contract_rescores/{row}/{col}"
+rows = { 1 = "tier_s_cycle0", 2 = "tier_s_cycle1", 3 = "tier_s_reset_aware", 4 = "tier_f" }
+cols = { 1 = "arms/diag/pct", 2 = "arms/spec/pct", 3 = "paired/spec_minus_diag_pp" }
+
+[[link]]
+table = "tab:regen"
+source = "artifacts/public/realbugs/cycle1_rescore.json#/models/{row}/cycle1/{col}"
+rows = { 1 = "gpt55", 2 = "claude_opus_4_8", 3 = "gpt54mini", 4 = "gpt41", 5 = "gpt4omini", 6 = "claude_opus_4_6" }
+cols = { 1 = "n", 2 = "pct/nospec", 3 = "pct/spec", 4 = "pct/speconly", 5 = "speconly_minus_spec_pp" }
