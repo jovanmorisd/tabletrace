@@ -1,0 +1,31 @@
+project = "jonashertner/opencaselaw"
+paper = "docs/paper/p1-resource/paper.tex"
+
+[[link]]
+table = "tab:citation_graph"
+source = "docs/paper/p1-resource/tables/corpus_graph_stats.json#/{row}"
+rows = { 1 = "rg_decisions", 2 = "rg_citation_edges", 3 = "rg_resolved_citations", 4 = "rg_distinct_targets", 7 = "in_degree_buckets/4/n" }
+cols = { 1 = "" }
+
+[[link]]
+table = "tab:cross_lang_citation"
+source = "docs/paper/p1-resource/tables/corpus_graph_stats.json#/cross_lang_matrix/{cell}/n"
+cells = { "1,1" = "0", "1,2" = "1", "1,3" = "2", "2,1" = "3", "2,2" = "4", "2,3" = "5", "3,1" = "6", "3,2" = "7", "3,3" = "8" }
+
+[[link]]
+table = "tab:precision_proxies"
+source = "benchmarks/citation_precision_proxies.json#/{row}/{col}"
+rows = { 1 = "by_match_type/docket_norm", 2 = "by_match_type/bge_bare", 3 = "by_match_type/bge_norm", 4 = "by_match_type/bge_pincite", 5 = "by_match_type/oracle_xref", 6 = "overall" }
+cols = { 1 = "total", 2 = "date_sanity_pass_pct" }
+
+[[link]]
+table = "tab:precision_proxies"
+source = "benchmarks/citation_precision_proxies.json#/by_match_type/{row}/confidence_percentiles/{col}"
+rows = { 1 = "docket_norm", 2 = "bge_bare", 3 = "bge_norm", 4 = "bge_pincite", 5 = "oracle_xref" }
+cols = { 4 = "p50" }
+
+[[link]]
+table = "tab:statute_graph"
+source = "docs/paper/p1-resource/tables/corpus_graph_stats.json#/{row}"
+rows = { 1 = "rg_statute_edges", 2 = "rg_distinct_statutes", 3 = "fed_laws", 4 = "fed_articles", 5 = "cantonal_laws", 6 = "cantonal_articles", 7 = "materialien/botschaft_documents", 8 = "materialien/botschaft_paragraphs", 9 = "materialien/article_botschaft_links", 10 = "commentaries_total" }
+cols = { 1 = "" }

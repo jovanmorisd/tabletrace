@@ -1,0 +1,74 @@
+project = "mattmireles/kokoro-coreml"
+paper = "paper/main.tex"
+
+[nothing]
+"tab:cs2-ladder" = "another study, no result file in the project"
+"tab:cs2-decoder" = "another study, no result file in the project"
+"tab:cs2-sustain" = "another study, no result file in the project"
+"tab:october" = "older runs that are not in the project"
+
+[[link]]
+table = "tab:cs1-mac"
+source = "paper/data/frozen_rerun_014/summary_014.json#/devices/{col}|{row}/median_ms"
+rows = { 2 = "3s", 3 = "7s", 4 = "10s", 5 = "15s", 6 = "30s" }
+cols = { 1 = "m2-studio/cells/hybrid", 2 = "m2-studio/cells/mlx", 4 = "m2-air/cells/hybrid", 5 = "m2-air/cells/mlx", 7 = "irvine-m1/cells/hybrid", 8 = "irvine-m1/cells/mlx" }
+
+[[link]]
+table = "tab:cs1-iphone"
+source = "paper/data/frozen_rerun_014/summary_014.json#/devices/{col}|{row}/median_ms"
+rows = { 2 = "3s", 3 = "7s", 4 = "10s", 5 = "15s", 6 = "30s" }
+cols = { 1 = "iphone-15-pro-max/cells/hybrid", 2 = "iphone-15-pro-max/cells/mlx", 4 = "iphone-15-pro-max/cells/hybrid-e5", 5 = "iphone-12-pro/cells/hybrid", 6 = "iphone-12-pro/cells/mlx", 8 = "iphone-12-pro/cells/hybrid-e5" }
+
+[[link]]
+table = "tab:cs1-memory"
+source = "paper/data/frozen_rerun_014/ram/mac_peak_rss_014.json#/max_rss_mb/{col}|{row}"
+rows = { 2 = "3s", 3 = "7s", 4 = "10s", 5 = "15s", 6 = "30s" }
+cols = { 1 = "m2-studio/hybrid", 2 = "m2-studio/mlx", 3 = "irvine-m1/hybrid", 4 = "irvine-m1/mlx" }
+
+[[link]]
+table = "tab:cs1-memory"
+source = "paper/data/frozen_rerun_014/summary_014.json#/devices/{col}/cells/hybrid|{row}/peak_mb"
+rows = { 2 = "3s", 3 = "7s", 4 = "10s", 5 = "15s", 6 = "30s" }
+cols = { 5 = "iphone-15-pro-max", 7 = "iphone-12-pro" }
+
+[[link]]
+table = "tab:cs1-ablation"
+source = "paper/data/frozen_rerun_014/summary_014.json#/devices/{col[0]}/cells/{row}|{col[1]}/median_ms"
+rows = { 1 = "R0", 2 = "R1", 3 = "R2", 4 = "folded", 5 = "hybrid" }
+cols = { 2 = ["m2-air", "3s"], 3 = ["m2-air", "30s"], 4 = ["iphone-12-pro", "3s"], 5 = ["iphone-12-pro", "30s"] }
+
+[[link]]
+table = "tab:cs1-fvh"
+source = "paper/data/frozen_rerun_014/summary_014.json#/devices/{row}/folded_vs_hybrid/30s/{col}"
+rows = { 1 = "m2-studio", 2 = "m2-air", 3 = "irvine-m1", 4 = "iphone-15-pro-max", 5 = "iphone-12-pro" }
+cols = { 1 = "folded_ms", 2 = "hybrid_ms", 3 = "diff_pct" }
+
+[[link]]
+table = "tab:cs1-fvh"
+source = "paper/data/frozen_rerun_014/ram/mac_peak_rss_014.json#/max_rss_mb/{row}/{col}|30s"
+rows = { 1 = "m2-studio", 2 = "m2-air", 3 = "irvine-m1" }
+cols = { 4 = "folded", 5 = "hybrid" }
+
+[[link]]
+table = "tab:cs1-fvh"
+source = "paper/data/frozen_rerun_014/summary_014.json#/devices/{row}/folded_vs_hybrid/30s/{col}"
+rows = { 4 = "iphone-15-pro-max", 5 = "iphone-12-pro" }
+cols = { 4 = "folded_peak_mb", 5 = "hybrid_peak_mb" }
+
+[[link]]
+table = "tab:cs1-fvh"
+source = "paper/data/frozen_rerun_014/gpu_share/gpu_share_014.json#/{row}_hybrid_30s/{col}"
+rows = { 4 = "iphone-15-pro-max", 5 = "iphone-12-pro" }
+cols = { 6 = "gpu_share" }
+
+[[link]]
+table = "tab:cs1-stages"
+source = "paper/data/frozen_rerun_014/summary_014.json#/devices/{row}|30s/{col}"
+rows = { 1 = "m2-air/cells/R0", 2 = "m2-air/cells/hybrid", 3 = "iphone-12-pro/cells/R0", 4 = "iphone-12-pro/cells/hybrid" }
+cols = { 7 = "median_ms" }
+
+[[link]]
+table = "tab:cs1-memory"
+source = "paper/data/frozen_rerun_014/ram/iphone_mlx_peak_014.json#/phones/{col}/cells/mlx|{row}/peak_mb"
+rows = { 2 = "3s", 3 = "7s", 4 = "10s", 5 = "15s", 6 = "30s" }
+cols = { 6 = "iphone-15-pro-max", 8 = "iphone-12-pro" }

@@ -1,0 +1,35 @@
+project = "Deceptive-HoneyPot/CODE"
+paper = "paper3/paper.tex"
+
+[nothing]
+"tab:tamperx" = "counts of trials written by hand"
+
+[[link]]
+table = "tab:results"
+source = "blockchain_results_submitted.json#/{row}"
+rows = { 2 = "onchain_txs_mined", 3 = "anchor_latency_ms/mean_ms", 5 = "baseline_hash_latency_ms/mean_ms", 6 = "anchoring_overhead_ms", 7 = "gas/mean_gas", 8 = "gas/mean_cost_eth", 9 = "throughput_rps/sequential_anchored", 10 = "throughput_rps/concurrent_anchored", 11 = "verification_latency_ms/mean_ms" }
+cols = { 1 = "" }
+
+[[link]]
+table = "tab:results"
+source = "blockchain_results_submitted.json#/anchor_latency_ms/{col}"
+rows = { 4 = "" }
+cols = { 1 = "median_ms", "1.1" = "p95_ms", "1.2" = "p99_ms" }
+
+[[link]]
+table = "tab:results"
+source = "blockchain_results_submitted.json#/anchored_success/{col}"
+rows = { 1 = "" }
+cols = { 1 = "anchored_ok", "1.1" = "attempted", "1.2" = "success_rate_pct" }
+
+[[link]]
+table = "tab:results"
+source = "blockchain_results_submitted.json#/gas/{col}"
+rows = { 7 = "" }
+cols = { "1.1" = "min_gas", "1.2" = "max_gas" }
+
+[[link]]
+table = "tab:batch"
+source = "revision_results.json#/{col[0]}/{row}/{col[1]}"
+rows = { 2 = "1", 3 = "8", 4 = "32", 5 = "128", 6 = "512", 7 = "1024" }
+cols = { 1 = ["instant/burst", "txs"], 2 = ["instant/burst", "gas_per_event"], 3 = ["instant/merkle_proofs", "proof_bytes"], 4 = ["instant/burst", "all_included_ms"], 5 = ["block2s/burst", "all_included_ms"], 6 = ["block12s/burst", "all_included_ms"] }

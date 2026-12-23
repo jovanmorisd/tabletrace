@@ -394,6 +394,7 @@ def summaries(values: np.ndarray[Any, np.dtype[np.float64]]) -> dict[str, float]
         "min": float(values.min()),
         "last": float(values[-1]),
         "std": spread,
+        "std0": float(values.std()),
         "sem": spread / math.sqrt(len(values)),
     }
 

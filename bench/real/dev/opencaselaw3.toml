@@ -1,0 +1,17 @@
+project = "jonashertner/opencaselaw"
+paper = "docs/paper/opencaselaw-arxiv.tex"
+
+[nothing]
+"opencaselaw-arxiv.tex#2" = "no result file in the project"
+
+[[link]]
+table = "opencaselaw-arxiv.tex#1"
+source = "artifacts/paper_release_2026-03-20/stats_snapshot.json#/{row}"
+rows = { 2 = "total", 3 = "court_count", 6 = "federal_vs_cantonal/federal", 7 = "federal_vs_cantonal/cantonal", 10 = "by_language/de", 11 = "by_language/fr", 12 = "by_language/it" }
+cols = { 1 = "" }
+
+[[link]]
+table = "opencaselaw-arxiv.tex#3"
+source = "artifacts/paper_release_2026-03-20/benchmark_report_release_matched.json#/summary/{row}"
+rows = { 1 = "mrr_at_k", 2 = "recall_at_k", 3 = "ndcg_at_k", 4 = "hit_at_1" }
+cols = { 1 = "" }

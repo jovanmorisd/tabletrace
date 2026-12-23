@@ -1,0 +1,24 @@
+project = "LvKNnT/CS418-Final-Project"
+paper = "latex/main.tex"
+
+[nothing]
+"tab:main" = "averages computed from tab:matrix"
+"tab:errors" = "printed by an analysis script, not saved"
+
+[[link]]
+table = "tab:matrix"
+source = "runs/models/gpt2/lll/{row[0]}_*/testing_result/rst.json#/{row[1]}/{col}/bleu"
+rows = { 1 = ["101", "e2enlg"], 2 = ["102", "e2enlg"], 4 = ["101", "rnnlg.rest"], 5 = ["102", "rnnlg.rest"], 7 = ["101", "rnnlg.hotel"], 8 = ["102", "rnnlg.hotel"], 10 = ["101", "rnnlg.laptop"], 11 = ["102", "rnnlg.laptop"] }
+cols = { 2 = "e2enlg", 3 = "rnnlg.rest", 4 = "rnnlg.hotel", 5 = "rnnlg.laptop" }
+
+[[link]]
+table = "tab:matrix"
+source = "runs/models_acm_official/gpt2/lll/103_*/{row}/metrics.json#/0/{col}/bleu"
+rows = { 3 = "e2enlg", 6 = "rnnlg.rest", 9 = "rnnlg.hotel", 12 = "rnnlg.laptop" }
+cols = { 2 = "e2enlg", 3 = "rnnlg.rest", 4 = "rnnlg.hotel", 5 = "rnnlg.laptop" }
+
+[[link]]
+table = "tab:data"
+source = "ACM/data_attrs.json#/{row}/{col}/data_size"
+rows = { 1 = "e2enlg", 2 = "rnnlg.rest", 3 = "rnnlg.hotel", 4 = "rnnlg.laptop" }
+cols = { 1 = "train", 2 = "test" }

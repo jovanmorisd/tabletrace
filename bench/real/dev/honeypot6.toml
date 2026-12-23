@@ -1,0 +1,30 @@
+project = "Deceptive-HoneyPot/CODE"
+paper = "paper6-timing-fingerprint/paper.tex"
+
+[nothing]
+"tab:conf#1" = "a comparison in words"
+"tab:conf#2" = "a comparison in words"
+
+[[link]]
+table = "tab:timing"
+source = "paper6-timing-fingerprint/fingerprint_results.json#/e2_timing/{row}/{col}"
+rows = { 2 = "ssh/auth", 3 = "ssh/static", 4 = "ssh/cache", 5 = "ssh/llm", 6 = "ssh/session5", 7 = "rpc/static", 8 = "rpc/cache", 9 = "rpc/llm", 10 = "ci/unknown_path_static", 11 = "ci/api_json_llm", 12 = "ci/build_post_llm" }
+cols = { 2 = "decoy/median", 3 = "decoy/p95", 4 = "real/median", 5 = "real/p95", 6 = "auc" }
+
+[[link]]
+table = "tab:corpus"
+source = "paper6-timing-fingerprint/fingerprint_results.json#/e3_corpus/by_service/{row}/llm/{col}"
+rows = { 1 = "ssh", 2 = "sql", 3 = "api", 4 = "web3", 5 = "cicd" }
+cols = { 1 = "latency_ms/n", 2 = "count", 3 = "latency_ms/median", 4 = "latency_ms/p95", 5 = "latency_ms/max" }
+
+[[link]]
+table = "tab:corpus"
+source = "paper6-timing-fingerprint/fingerprint_results.json#/e2_timing/{row}/real/{col}"
+rows = { 1 = "ssh/llm", 4 = "rpc/llm", 5 = "ci/build_post_llm" }
+cols = { 6 = "median" }
+
+[[link]]
+table = "tab:cache"
+source = "paper6-timing-fingerprint/fingerprint_results.json#/e4_mitigation/by_service/{row}/{col}"
+rows = { 1 = "api", 2 = "cicd", 3 = "sql", 4 = "ssh", 5 = "web3" }
+cols = { 1 = "test", 2 = "normalized_hits" }

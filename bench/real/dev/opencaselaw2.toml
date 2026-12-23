@@ -1,0 +1,29 @@
+project = "jonashertner/opencaselaw"
+paper = "docs/paper/p2-citations/paper.tex"
+
+[[link]]
+table = "tab:rates"
+source = "docs/paper/p2-citations/data/p2_backscan.json#/{cell}"
+cells = { "1,1" = "findings_primary", "1,2" = "denominator_prefixed_total", "1,3" = "primary_rate_ppm", "2,1" = "decisions_with_finding", "2,2" = "decisions_with_prefixed_token", "3,1" = "distinct_tokens", "3,2" = "denominator_distinct_refs_total" }
+
+[[link]]
+table = "tab:languages"
+source = "docs/paper/p2-citations/data/p2_backscan.json#/{col}/{row}"
+rows = { 1 = "de", 2 = "fr", 3 = "it" }
+cols = { 1 = "findings_by_language", 2 = "denominator_prefixed_by_language", 3 = "rate_per_language_ppm" }
+
+[[link]]
+table = "tab:mechanisms"
+source = "docs/paper/p2-citations/data/p2_backscan.json#/findings_by_mechanism/{row}"
+rows = { 1 = "division_substitution", 2 = "volume_substitution", 3 = "page_extra_digit", 4 = "year_for_page", 5 = "dropped_leading_volume_digit", 6 = "unlabelled", 7 = "page_doubled_digit" }
+cols = { 4 = "" }
+
+[[link]]
+table = "tab:comparability"
+source = "docs/paper/p2-citations/data/p2_backscan.json#/{cell}"
+cells = { "7,3" = "primary_rate_ppm" }
+
+[[link]]
+table = "tab:sensitivity"
+source = "docs/paper/p2-citations/data/p2_backscan.json#/{cell}"
+cells = { "1,1" = "findings_primary", "1,2" = "denominator_prefixed_total", "1,3" = "primary_rate_ppm", "2,2" = "denominator_prefixed_total", "3,1" = "findings_by_court_class/federal", "4,1" = "findings_by_court_class/cantonal", "5,1" = "findings_by_court_class/other", "6,1" = "findings_by_year/2024", "7,1" = "findings_by_year/2025", "8,1" = "findings_by_year/2026" }

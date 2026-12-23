@@ -100,3 +100,17 @@ def test_values_outside_the_rounding_range_are_rejected(value: float, decimals: 
     number = PrintedNumber(value=round(value, decimals), decimals=decimals, text="")
     assert not number.accepts(number.value + factor * number.half_unit)
     assert math.isclose(number.half_unit, 0.5 * 10**-decimals)
+
+
+@pytest.mark.parametrize(
+    ("text", "values"),
+    [
+        ("933–1,096", [933, 1096]),
+        ("8.76 million", [8.76e6]),
+        ("GPT-4", []),
+        ("2026-03-20", [2026]),
+        ("10.23 / 12.74 / 21.65", [10.23, 12.74, 21.65]),
+    ],
+)
+def test_ranges_and_written_out_units(text: str, values: list[float]) -> None:
+    assert [n.value for n in read_numbers(text)] == values

@@ -9,16 +9,16 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, replace
 
-_POWER_OF_SUFFIX = {"k": 3, "K": 3, "M": 6, "B": 9, "G": 9, "T": 12}
+_POWER_OF_SUFFIX = {"k": 3, "K": 3, "M": 6, "B": 9, "G": 9, "T": 12, "million": 6, "billion": 9}
 _FOOTNOTE_MARKS = " \t\n*†‡§¶∗⋆★^_"
 
 _NUMBER = re.compile(
     r"""
-    (?<![\w./^])(?<!\w[-−–])                      # not the tail of a word, a version or a fraction
+    (?<![\w./^])(?<!\d,)(?<!\w[-−])(?<![^\W\d]–)   # not the tail of a word, version, fraction or 1,234
     (?P<sign>[-+−–])?
     (?P<digits>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)
     (?:\s?(?:[eE]|[×x]\s?10\^?)\{?(?P<power>[-+−–]?\d+)\}?)?
-    (?P<suffix>\s?%|[kKMBGT]\b|[x×](?!\s?\d))?
+    (?P<suffix>\s?%|\s(?:million|billion)\b|[kKMBGT]\b|[x×](?!\s?\d))?
     (?!\w|\.\d|/\d)
     """,
     re.VERBOSE,

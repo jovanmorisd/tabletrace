@@ -1,0 +1,9 @@
+project = "Deceptive-HoneyPot/CODE"
+paper = "paper/paper.tex"
+
+[nothing]
+"tab:baseline" = "older measurements that are not in the project"
+"tab:optimization" = "older measurements that are not in the project"
+"tab:decoys" = "older measurements that are not in the project"
+"tab:concurrentfix" = "older measurements that are not in the project"
+"tab:scaledrun" = "to check against evaluation_results.json"
