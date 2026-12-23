@@ -1,0 +1,42 @@
+[project]
+name = "researchos"
+version = "0.0.1"
+description = "Checks the numbers in a LaTeX paper against the experiment results behind them."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "pylatexenc>=2.11",
+    "scipy>=1.18.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PT", "RUF", "C4"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # papers are full of characters such as ± and −
+
+[tool.mypy]
+strict = true
+files = ["src", "bench"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.177.3",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
