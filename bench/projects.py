@@ -23,7 +23,19 @@ ORDER = HERE / "real" / "order.json"
 CACHE = HERE / ".cache" / "projects"
 SEED = 20261223
 DEV_COUNT = 5
-KEEP = ("*.tex", "*.ltx", "*.csv", "*.tsv", "*.json", "*.jsonl", "*.md", "*.py", "*.yaml", "*.yml", "LICENSE*")
+KEEP = (
+    "*.tex",
+    "*.ltx",
+    "*.csv",
+    "*.tsv",
+    "*.json",
+    "*.jsonl",
+    "*.md",
+    "*.py",
+    "*.yaml",
+    "*.yml",
+    "LICENSE*",
+)
 
 
 def draw_order(projects: list[dict]) -> dict[str, list[str]]:
@@ -64,7 +76,9 @@ def fetch(project: str) -> Path:
     safe = ["-c", "core.symlinks=false", "-c", "core.longpaths=true", "-c", "core.hooksPath=/dev/null"]
 
     def git(*args: str) -> None:
-        subprocess.run(["git", "-C", str(target), *safe, *args], check=True, capture_output=True, env=env, timeout=300)
+        subprocess.run(
+            ["git", "-C", str(target), *safe, *args], check=True, capture_output=True, env=env, timeout=300
+        )
 
     git("init", "-q")
     git("fetch", "-q", "--depth", "1", "--filter=blob:none", f"https://github.com/{name}.git", commit)

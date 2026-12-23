@@ -72,8 +72,19 @@ def graphql(query: str) -> dict:
 
 
 def search(query: str) -> set[str]:
-    out = gh(["-X", "GET", "search/code", "-f", f"q={query}", "-f", "per_page=100",
-              "--jq", ".items[].repository.full_name"])
+    out = gh(
+        [
+            "-X",
+            "GET",
+            "search/code",
+            "-f",
+            f"q={query}",
+            "-f",
+            "per_page=100",
+            "--jq",
+            ".items[].repository.full_name",
+        ]
+    )
     return {line for line in out.splitlines() if re.fullmatch(r"[\w.-]+/[\w.-]+", line)}
 
 
@@ -90,8 +101,13 @@ def describe(names: list[str]) -> dict[str, dict]:
 
 
 def list_files(name: str, commit: str) -> list[tuple[str, int]]:
-    out = gh([f"repos/{name}/git/trees/{commit}?recursive=1",
-              "--jq", '.tree[] | select(.type=="blob") | "\\(.size)\\t\\(.path)"'])
+    out = gh(
+        [
+            f"repos/{name}/git/trees/{commit}?recursive=1",
+            "--jq",
+            '.tree[] | select(.type=="blob") | "\\(.size)\\t\\(.path)"',
+        ]
+    )
     rows = (line.split("\t", 1) for line in out.splitlines() if "\t" in line)
     return [(path, int(size)) for size, path in rows if size.isdigit()]
 
@@ -119,8 +135,11 @@ def table_numbers(tex: str) -> list[list[tuple[float, float]]]:
     tex = re.sub(r"(?<!\\)%.*", "", tex)
     tables = []
     for match in TABULAR.finditer(tex):
-        body = re.sub(r"\\(cite\w*|ref|label|multirow|cmidrule|vspace|hspace)\*?(\[[^\]]*\])?(\{[^{}]*\})?", " ",
-                      match.group(2))
+        body = re.sub(
+            r"\\(cite\w*|ref|label|multirow|cmidrule|vspace|hspace)\*?(\[[^\]]*\])?(\{[^{}]*\})?",
+            " ",
+            match.group(2),
+        )
         numbers = []
         for text in NUMBER.findall(body):
             text = text.replace(",", "")
@@ -204,8 +223,14 @@ def examine(info: dict) -> dict | None:
     name, commit = info["nameWithOwner"], info["defaultBranchRef"]["target"]["oid"]
     files = list_files(name, commit)
     tex = sorted((p for p, s in files if p.lower().endswith((".tex", ".ltx")) and 200 < s < MAX_FILE))[:25]
-    results = [(p, s) for p, s in files
-               if p.lower().endswith(RESULT_EXT) and 40 < s < MAX_FILE and RESULT_HINT.search(p) and not SKIP.search(p)]
+    results = [
+        (p, s)
+        for p, s in files
+        if p.lower().endswith(RESULT_EXT)
+        and 40 < s < MAX_FILE
+        and RESULT_HINT.search(p)
+        and not SKIP.search(p)
+    ]
     if not tex or not results:
         return None
     results.sort(key=lambda r: (not re.search(r"summary|table|aggregate|final|metric", r[0], re.I), r[1]))
@@ -224,10 +249,15 @@ def examine(info: dict) -> dict | None:
     rng = random.Random(name)
     shifted = [(x + rng.choice((-1, 1)) * rng.randint(3, 40) * u, u) for x, u in numbers for _ in range(5)]
     return {
-        "project": name, "commit": commit, "stars": info["stargazerCount"],
+        "project": name,
+        "commit": commit,
+        "stars": info["stargazerCount"],
         "license": (info.get("licenseInfo") or {}).get("spdxId"),
-        "tables": len(tables), "testable_numbers": len(numbers), "result_files": len(results),
-        "stored_values": len(pool), "found": round(share_found(numbers, pool), 3),
+        "tables": len(tables),
+        "testable_numbers": len(numbers),
+        "result_files": len(results),
+        "stored_values": len(pool),
+        "found": round(share_found(numbers, pool), 3),
         "by_chance": round(share_found(shifted, pool), 3),
     }
 
@@ -248,14 +278,22 @@ def main(output: Path) -> None:
             if row:
                 found.append(row)
             if i % 50 == 0:
-                print(f"  {i} examined, {len(found)} with a paper and results, {time.time() - started:.0f}s", flush=True)
+                print(
+                    f"  {i} examined, {len(found)} with a paper and results, {time.time() - started:.0f}s",
+                    flush=True,
+                )
     for row in found:
         row["qualifies"] = row["found"] >= 0.30 and row["found"] - row["by_chance"] >= 0.20
     found.sort(key=lambda r: r["project"].lower())
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps({"queries": QUERIES, "searched": len(names), "projects": found}, indent=1), "utf-8")
-    print(f"{len(found)} with a paper and results, {sum(r['qualifies'] for r in found)} qualify, "
-          f"{time.time() - started:.0f}s", flush=True)
+    output.write_text(
+        json.dumps({"queries": QUERIES, "searched": len(names), "projects": found}, indent=1), "utf-8"
+    )
+    print(
+        f"{len(found)} with a paper and results, {sum(r['qualifies'] for r in found)} qualify, "
+        f"{time.time() - started:.0f}s",
+        flush=True,
+    )
 
 
 def safe_examine(info: dict) -> dict | None:

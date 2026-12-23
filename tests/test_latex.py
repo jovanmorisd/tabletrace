@@ -82,8 +82,29 @@ def test_full_width_rows_are_section_headings() -> None:
     assert labels == [("Supervised", "Base"), ("Self-supervised", "Base")]
 
 
+def test_rows_of_dashes_and_failures_are_data_not_headers() -> None:
+    source = table(
+        r"""After & & A & B & C & D \\ \midrule
+        T1 & Base & 22.08 & 4.96 & -- & -- \\
+        T1 & Ours & 23.02 & -- & -- & -- \\
+        T2 & Base & 24.18 & 82.06 & 66.10 & OOM \\""",
+        spec="llcccc",
+    )
+    [found] = read_tables(source)
+    assert (found.header_rows, found.header_cols) == (1, 2)
+
+
+def test_a_header_of_plain_counts_stays_a_header() -> None:
+    source = table(r"Labels & 100 & 500 \\ \midrule Base & 71.2 & 80.3 \\ Ours & 75.0 & 82.9 \\")
+    [found] = read_tables(source)
+    assert found.header_rows == 1
+    assert found.col_label(2) == ("500",)
+
+
 def test_commented_rows_are_ignored_and_escaped_percent_is_kept() -> None:
-    source = table("Method & A (\\%) & B \\\\ \\hline\n% Old & 9.9 & 9.9 \\\\\nBase & 1.1 & 1.2 % was 1.3\n\\\\ \\hline")
+    source = table(
+        "Method & A (\\%) & B \\\\ \\hline\n% Old & 9.9 & 9.9 \\\\\nBase & 1.1 & 1.2 % was 1.3\n\\\\ \\hline"
+    )
     [found] = read_tables(source)
     assert found.col_label(1) == ("A (%)",)
     assert [c.numbers[0].value for c in found.body()] == [1.1, 1.2]
@@ -103,7 +124,9 @@ def test_line_breaks_inside_a_cell_do_not_end_the_row() -> None:
 def test_expands_the_papers_own_macros() -> None:
     preamble = r"""\newcommand{\ours}{\textsc{FooNet}\xspace} \def\ds{SVHN}
     \newcommand{\res}[2]{#1{\scriptsize $\pm$ #2}} \newcommand{\best}[1]{\textbf{\textcolor{blue}{#1}}}"""
-    source = table(r"Method & \ds & Other \\ \hline \ours & \res{84.3}{0.2} & \best{91.0} \\", preamble=preamble)
+    source = table(
+        r"Method & \ds & Other \\ \hline \ours & \res{84.3}{0.2} & \best{91.0} \\", preamble=preamble
+    )
     [found] = read_tables(source)
     assert found.row_label(1) == ("FooNet",)
     assert found.col_label(1) == ("SVHN",)
@@ -159,7 +182,8 @@ def test_supports_the_common_table_environments(begin_end: tuple[str, str]) -> N
 def test_follows_input_files_and_reports_the_right_file(tmp_path: Path) -> None:
     (tmp_path / "tables").mkdir()
     (tmp_path / "main.tex").write_text(
-        r"\begin{document}\begin{table}\caption{C}\label{tab:x}\input{tables/x}\end{table}\end{document}", "utf-8"
+        r"\begin{document}\begin{table}\caption{C}\label{tab:x}\input{tables/x}\end{table}\end{document}",
+        "utf-8",
     )
     inner = "\\begin{tabular}{lc}\nM & A \\\\ \\hline\nBase & 1.1 \\\\\n\\end{tabular}"
     (tmp_path / "tables" / "x.tex").write_text(inner, "utf-8")
@@ -176,7 +200,9 @@ def test_never_reads_files_outside_the_paper_folder(tmp_path: Path) -> None:
     paper.mkdir()
     (tmp_path / "secret.tex").write_text(table(r"M & A & B \\ \hline Secret & 1.1 & 1.2 \\"), "utf-8")
     outside = (tmp_path / "secret.tex").as_posix()
-    (paper / "main.tex").write_text(rf"\input{{../secret}} \input{{{outside}}} \include{{../secret.tex}}", "utf-8")
+    (paper / "main.tex").write_text(
+        rf"\input{{../secret}} \input{{{outside}}} \include{{../secret.tex}}", "utf-8"
+    )
     assert read_paper(paper / "main.tex") == []
 
 
@@ -202,7 +228,10 @@ def test_an_input_loop_ends(tmp_path: Path) -> None:
     assert read_paper(tmp_path / "main.tex") == []
 
 
-@given(st.lists(st.lists(st.integers(0, 99999), min_size=3, max_size=3), min_size=1, max_size=8), st.integers(0, 3))
+@given(
+    st.lists(st.lists(st.integers(0, 99999), min_size=3, max_size=3), min_size=1, max_size=8),
+    st.integers(0, 3),
+)
 def test_any_grid_of_numbers_survives_the_round_trip(rows: list[list[int]], decimals: int) -> None:
     printed = [[f"{v / 10**decimals:.{decimals}f}" for v in row] for row in rows]
     body = " \\\\\n".join(f"row {i} & " + " & ".join(row) for i, row in enumerate(printed))
