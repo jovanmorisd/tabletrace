@@ -13,7 +13,7 @@ was frozen before they were opened (tag `linker-frozen-phase-0`), and they were 
 
 | Measure | Target | Result | |
 |---|---|---|---|
-| Automatic links that are right | at least 95% | 95.1% (854 of 898); 99.3% after review | met |
+| Automatic links that are right | at least 95% | 95.1% (854 of 898); 99.2% after review | met |
 | Numbers linked, where the source is known | at least 60% | 94.7% (854 of 902) | met |
 | Planted mistakes caught | at least 50% | 73.7% (241 of 327) | met |
 | Planted mistakes caught in linked rows | at least 90% | 85.0% (227 of 267) | **missed** |
@@ -21,8 +21,9 @@ was frozen before they were opened (tag `linker-frozen-phase-0`), and they were 
 | Better than matching each number alone | on both counts | yes, see below | met |
 | Better than a Claude agent | on both counts | caught fewer, equal on false accusations | **missed** |
 
-*Review.* 44 links had no label. Reading the files showed that 38 were right and my labels had missed the
-source. Six were wrong, all in one paper: five ranks in a small column, and one score. Only disagreements were
+*Review.* 44 links had no label. Reading the files showed that 37 were right and my labels had missed the
+source. Seven were wrong, all in one paper: five ranks in a small column, and two scores that pointed to another
+experiment holding the same value. Only disagreements were
 reviewed, which favours the linker, so the first figure is the stricter one.
 
 *Linked rows* are rows in which at least two other numbers were linked with confidence.
