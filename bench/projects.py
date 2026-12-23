@@ -43,7 +43,8 @@ def draw_order(projects: list[dict[str, Any]]) -> dict[str, list[str]]:
     """Shuffle eligible projects, one per owner, alternating between starred and other projects."""
     eligible = [
         p for p in projects
-        if p["qualifies"] and 30 <= p["testable_numbers"] <= 800 and p["result_files"] >= 2 and p["tables"] >= 2
+        if p["qualifies"] and 30 <= p["testable_numbers"] <= 800
+        and p["result_files"] >= 2 and p["tables"] >= 2
     ]  # fmt: skip
     random.Random(SEED).shuffle(eligible)
     owners: set[str] = set()

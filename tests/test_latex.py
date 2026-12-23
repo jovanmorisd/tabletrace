@@ -7,6 +7,8 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from researchos.ingest.latex import read_paper, read_tables
+from researchos.ingest.tex import plain_text
+from researchos.model import Cell
 
 SIMPLE = r"""
 \begin{table}
@@ -112,7 +114,8 @@ def test_commented_rows_are_ignored_and_escaped_percent_is_kept() -> None:
 
 def test_line_breaks_inside_a_cell_do_not_end_the_row() -> None:
     source = table(
-        r"""\makecell[l]{Method \\ name} & \shortstack{Top-1 \\ acc} & \begin{tabular}{@{}c@{}}Top-5 \\ acc\end{tabular} \\ \hline
+        r"""\makecell[l]{Method \\ name} & \shortstack{Top-1 \\ acc} &
+        \begin{tabular}{@{}c@{}}Top-5 \\ acc\end{tabular} \\ \hline
         Base & 1.1 & 1.2 \\"""
     )
     [found] = read_tables(source)
@@ -214,7 +217,8 @@ def test_never_reads_files_outside_the_paper_folder(tmp_path: Path) -> None:
         r"\begin{tabular}{lc} a & {1.0 \\ \end{tabular}",  # brace never closed
         r"\begin{tabular}{lc}\end{tabular}",
         r"\newcommand{\a}{\a\a}\begin{tabular}{lc} \a & 1.0 \\ \end{tabular}",  # macro that never ends
-        r"\multicolumn{999999999}{c}{x} \begin{tabular}{lc} \multicolumn{999999999}{c}{x} & 1 \\ \end{tabular}",
+        r"\begin{tabular}{lc} \multicolumn{999999999}{c}{x} & 1 \\ \end{tabular}",
+        r"\multicolumn{999999999}{c}{x}",
     ],
 )
 def test_broken_or_hostile_input_is_survived(broken: str) -> None:
@@ -238,3 +242,68 @@ def test_any_grid_of_numbers_survives_the_round_trip(rows: list[list[int]], deci
     [found] = read_tables(table(rf"Name & a & b & c \\ \midrule {body} \\", spec="lccc"))
     read = [[found.cell(r, c) for c in range(1, 4)] for r in range(1, len(rows) + 1)]
     assert [[c.text if c else None for c in row] for row in read] == printed
+
+
+@pytest.mark.parametrize(
+    ("latex", "expected"),
+    [
+        (r"\texttt{docket\_norm}", "docket_norm"),
+        (r"\textsf{CoT}", "CoT"),
+        (r"\mbox{Top-1}", "Top-1"),
+        (r"\verb|bge_bare|", "bge_bare"),
+        (r"\checkmark", "✓"),
+        (r"\cmark", "✓"),
+        (r"\ding{55}", "✗"),
+        (r"\hspace{2mm}Ours", "Ours"),
+        (r"{\color{red}84.3}", "84.3"),
+        (r"\cellcolor[HTML]{FFCCC9}84.3", "84.3"),
+        (r"$1.2\times10^{-3}$", "1.2×10^-3"),
+    ],
+)
+def test_formatting_never_hides_a_label_or_a_value(latex: str, expected: str) -> None:
+    assert plain_text(latex) == expected
+
+
+def test_stacked_panels_with_their_own_headers_become_separate_tables() -> None:
+    source = r"""\begin{table}\caption{Attacks.}\label{tab:adv}\begin{tabular}{lrrr} \toprule
+        \multicolumn{4}{l}{(a) Sybil} \\
+        Identities & $k=2$ & $k=3$ & $k=4$ \\ \midrule
+        1 & 0 & 5 & 7 \\
+        2 & 30 & 9 & 8 \\ \midrule
+        \multicolumn{4}{l}{(b) Echo} \\
+        Scheme & False & Rate & Gas \\ \midrule
+        Plain & 120 & 100 & 22 \\
+        Reveal & 0 & 3 & 44 \\ \bottomrule \end{tabular}\end{table}"""
+    first, second = read_tables(source)
+    assert [first.name, second.name] == ["tab:adv#1", "tab:adv#2"]
+    assert first.col_label(2) == ("(a) Sybil", "k=3")
+    assert second.col_label(2) == ("(b) Echo", "Rate")
+    assert [c.text for c in second.body()] == ["120", "100", "22", "0", "3", "44"]
+    assert source[slice(*_range(second.cell(3, 3)))] == "44"
+
+
+def _range(cell: Cell | None) -> tuple[int, int]:
+    assert cell is not None
+    return cell.span.start, cell.span.end
+
+
+def test_a_header_repeated_between_two_lines_starts_a_new_table() -> None:
+    source = table(
+        r"""Model & Top-1 & Top-5 \\ \midrule A & 71.2 & 90.1 \\ B & 73.5 & 91.0 \\ \midrule
+        Model & mAP & AR \\ \midrule A & 33.1 & 40.2 \\ B & 35.8 & 42.9 \\""",
+        spec="lcc",
+    )
+    first, second = read_tables(source)
+    assert first.col_label(1) == ("Top-1",)
+    assert second.col_label(1) == ("mAP",)
+
+
+def test_section_rows_without_their_own_header_stay_in_one_table() -> None:
+    source = table(
+        r"""Model & Top-1 & Top-5 \\ \midrule
+        \multicolumn{3}{c}{\textit{Small}} \\ A & 71.2 & 90.1 \\ \midrule
+        \multicolumn{3}{c}{\textit{Large}} \\ A & 75.2 & 92.1 \\ B & -- & -- \\""",
+        spec="lcc",
+    )
+    [found] = read_tables(source)
+    assert found.row_label(4) == ("Large", "A")

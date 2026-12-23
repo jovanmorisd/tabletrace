@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import pairwise
 from pathlib import Path
 
 from researchos.extract.numbers import read_numbers
-from researchos.ingest.headers import find_headers, text_of
+from researchos.ingest.headers import find_headers, panel_starts, text_of
 from researchos.ingest.tex import (
     MAX_SOURCE,
     ROW_END,
@@ -32,9 +33,9 @@ from researchos.model import Cell, Span, Table
 
 MAX_WIDTH = 200
 
-_FLOATS = set(
-    ["table", "table*", "wraptable", "sidewaystable", "sidewaystable*", "figure", "figure*", "margintable"]
-)
+_FLOATS = {
+    "table", "table*", "wraptable", "sidewaystable", "sidewaystable*", "figure", "figure*", "margintable",
+}  # fmt: skip
 _ENVIRONMENT = re.compile(r"\\(begin|end)\s*\{([A-Za-z]+\*?)\}")
 _FULL_RULE = (
     r"toprule|midrule|bottomrule|hline|firsthline|lasthline|hdashline|Xhline|specialrule|heavyrule|tophline"
@@ -103,26 +104,21 @@ def _tables(source: Source) -> list[Table]:
         e for e in environments
         if e.name in TABULAR_ARGS and not any(a.name in TABULAR_ARGS and a.end >= 0 for a in _ancestors(e))
     ]  # fmt: skip
-    siblings: dict[int, int] = {}
-    tables: list[Table] = []
+    groups: dict[int, list[Table]] = {}  # tables that share one float share its caption and label
     for number, env in enumerate(grids, 1):
         parsed = arguments(text, env.body, TABULAR_ARGS[env.name])
         if parsed is None or parsed[1] > env.end:
             continue
         holder = next((a for a in _ancestors(env) if a.name in _FLOATS and a.end >= 0), env)
         caption, label = _caption_and_label(text, holder, macros)
-        table = _read_grid(source, parsed[1], env.end, macros)
-        if table is None:
-            continue
-        shared = sum(1 for other in grids if holder is not env and holder.start < other.start < holder.end)
-        siblings[holder.start] = siblings.get(holder.start, 0) + 1
-        table.name = label or f"{source.span(env.start, env.end).file}#{number}"
-        if shared > 1:
-            table.name += f"#{siblings[holder.start]}"
-        table.caption = caption
-        table.span = source.span(env.start, env.end)
-        tables.append(table)
-    return tables
+        span = source.span(env.start, env.end)
+        for table in _read_panels(source, parsed[1], env.end, macros):
+            table.name, table.caption, table.span = label or f"{span.file}#{number}", caption, span
+            groups.setdefault(holder.start, []).append(table)
+    for group in groups.values():
+        for i, table in enumerate(group, 1):
+            table.name += f"#{i}" if len(group) > 1 else ""
+    return [table for group in groups.values() for table in group]
 
 
 def _caption_and_label(text: str, holder: _Environment, macros: dict[str, Macro]) -> tuple[str, str]:
@@ -136,7 +132,24 @@ def _caption_and_label(text: str, holder: _Environment, macros: dict[str, Macro]
     return caption, label[1].strip() if label else ""
 
 
-def _read_grid(source: Source, start: int, end: int, macros: dict[str, Macro]) -> Table | None:
+def _read_panels(source: Source, start: int, end: int, macros: dict[str, Macro]) -> list[Table]:
+    """The tables in one tabular. Usually one, but panels with their own headers are stacked in it."""
+    grid, ruled = _read_grid(source, start, end, macros)
+    whole = Table(name="", caption="", span=Span("", 0, 0), grid=grid)
+    tables: list[Table] = []
+    starts = panel_starts(whole, ruled)
+    for first, last in pairwise([*starts, whole.height]):
+        rows = [[c and replace(c, row=max(c.row - first, 0)) for c in row] for row in grid[first:last]]
+        table = Table(name="", caption="", span=Span("", 0, 0), grid=rows)
+        find_headers(table, ruled[first:last])
+        tables.append(table)
+    return tables
+
+
+def _read_grid(
+    source: Source, start: int, end: int, macros: dict[str, Macro]
+) -> tuple[list[list[Cell | None]], list[bool]]:
+    """Every cell in order, and for each row whether a full-width line was drawn above it."""
     text = _hide_repeated_headers(source.text[start:end])
     grid: list[list[Cell | None]] = []
     ruled: list[bool] = []
@@ -172,11 +185,7 @@ def _read_grid(source: Source, start: int, end: int, macros: dict[str, Macro]) -
         grid.append(row)
         ruled.append(rule)
         rule = False
-    if not grid:
-        return None
-    table = Table(name="", caption="", span=Span("", 0, 0), grid=grid)
-    find_headers(table, ruled)
-    return table
+    return grid, ruled
 
 
 def _hide_repeated_headers(body: str) -> str:

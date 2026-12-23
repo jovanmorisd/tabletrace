@@ -44,8 +44,12 @@ _KEEP = {
     "thead": ("som", 2), "rothead": ("som", 2), "num": ("om", 1), "SI": ("omom", 1), "qty": ("omm", 1),
     "rlap": ("m", 0), "llap": ("m", 0), "clap": ("m", 0), "mathrlap": ("m", 0), "ensuremath": ("m", 0),
     "href": ("mm", 1), "hyperref": ("om", 1), "diagbox": ("omm", 1), "tablenum": ("om", 1),
-    "multicolumn": ("mmm", 2), "multirow": ("omomom", 5),
+    "multicolumn": ("mmm", 2), "multirow": ("omomom", 5), "texttt": ("m", 0), "textsf": ("m", 0),
+    "textup": ("m", 0), "textmd": ("m", 0), "mbox": ("m", 0),
 }  # fmt: skip
+_TICK = r"\\(?:checkmark|cmark|ding\s*\{5[12]\})(?![A-Za-z])"
+_CROSS = r"\\(?:xmark|ding\s*\{5[56]\})(?![A-Za-z])"
+_VERBATIM = re.compile(r"\\verb\*?([^\sA-Za-z*])(.*?)\1")
 
 # How many arguments come before the table body: o = [optional], m = {mandatory}.
 TABULAR_ARGS = {
@@ -240,7 +244,9 @@ def expand(text: str, macros: dict[str, Macro]) -> str:
 @lru_cache(maxsize=50_000)
 def plain_text(latex: str) -> str:
     """The words and numbers a reader sees in a piece of LaTeX, without the formatting."""
-    text = _strip_commands(latex[:MAX_TEXT])
+    text = _VERBATIM.sub(lambda m: re.sub(r"([#$%&_{}])", r"\\\1", m[2]), latex[:MAX_TEXT])
+    text = re.sub(_CROSS, "✗", re.sub(_TICK, "✓", text))
+    text = _strip_commands(text)
     text = re.sub(
         r"\\begin\{\w+\*?\}(?:\s*\[[^\]]*\])?(?:\s*\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\})?|\\end\{\w+\*?\}",
         " ",

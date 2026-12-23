@@ -8,6 +8,7 @@ from researchos.model import Cell, Table
 
 # What authors write where a result is missing. Such cells say nothing about whether a row is a header.
 _PLACEHOLDER = re.compile(r"[-–—/.*†‡ ]+|n\.?/?a\.?|nan|oom|err(?:or)?|fail(?:ed)?|tbd|\?+", re.IGNORECASE)
+_STARTS_WITH_DIGIT = re.compile(r"[^\w=]*\d")
 
 
 def text_of(cell: Cell | None) -> str:
@@ -23,6 +24,30 @@ def find_headers(table: Table, ruled: list[bool]) -> None:
     table.header_cols = _header_cols(table)
     table.sections = _sections(table) or None
     _repeat_group_labels(table)
+
+
+def panel_starts(table: Table, ruled: list[bool]) -> list[int]:
+    """Rows where a stacked table starts again with a header of its own. Always includes row 0."""
+    starts = [0]
+    seen_values = False
+    for r in range(1, table.height - 1):
+        if _is_numeric(table, r):
+            seen_values = True
+        elif seen_values:
+            title = _heading(table, r)
+            header = r + 1 if title else r
+            follows = header + 1
+            fenced = ruled[r] and follows < table.height and ruled[follows]
+            if (title or fenced) and _names_columns(table, header) and follows < table.height:
+                starts.append(r)
+                seen_values = False
+    return starts
+
+
+def _names_columns(table: Table, row: int) -> bool:
+    """Does the row hold several labels and no values, as a header does?"""
+    cells = [c for c in table.grid[row][1:] if c and c.text and not _PLACEHOLDER.fullmatch(c.text)]
+    return len({c.text for c in cells}) >= 2 and not any(_is_value(c) for c in cells)
 
 
 def _header_rows(table: Table, ruled: list[bool]) -> int:
@@ -48,7 +73,7 @@ def _header_cols(table: Table) -> int:
             for r in range(table.header_rows, table.height)
             if text_of(table.cell(r, columns)) and not _heading(table, r)
         ]
-        values = sum(1 for cell in cells if cell and cell.numbers and not _is_wordy(cell))
+        values = sum(1 for cell in cells if cell and _is_value(cell))
         if columns > 0 and 2 * values >= len(cells):
             break
         columns += 1
@@ -81,7 +106,7 @@ def _repeat_group_labels(table: Table) -> None:
 def _is_numeric(table: Table, row: int) -> bool:
     """Are at least half of the filled cells after the first column values?"""
     cells = [c for c in table.grid[row][1:] if c and c.text and not _PLACEHOLDER.fullmatch(c.text)]
-    return bool(cells) and 2 * sum(1 for c in cells if c.numbers and not _is_wordy(c)) >= len(cells)
+    return bool(cells) and 2 * sum(1 for c in cells if _is_value(c)) >= len(cells)
 
 
 def _heading(table: Table, row: int) -> str:
@@ -94,6 +119,7 @@ def _heading(table: Table, row: int) -> str:
     return filled[0].text if alone else ""
 
 
-def _is_wordy(cell: Cell) -> bool:
-    """Is the cell mostly words, like 'ResNet 50', rather than a value like '84.3 ms'?"""
-    return sum(ch.isalpha() for ch in cell.text) > 4 + sum(ch.isdigit() for ch in cell.text)
+def _is_value(cell: Cell) -> bool:
+    """Is the cell a value like '84.3 ms' or '≈3×', rather than a label like 'ResNet 50' or 'k=5'?"""
+    letters, digits = sum(ch.isalpha() for ch in cell.text), sum(ch.isdigit() for ch in cell.text)
+    return bool(cell.numbers) and _STARTS_WITH_DIGIT.match(cell.text) is not None and letters <= 4 + digits
