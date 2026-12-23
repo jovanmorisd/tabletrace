@@ -49,7 +49,7 @@ The inputs most likely to hurt a real user, and what should happen:
 | `src/researchos/extract/numbers.py` | printed number and its rounding range |
 | `src/researchos/ingest/latex.py` | tables as grids with source positions |
 | `src/researchos/ingest/results.py` | results folder to leaves (value, file, place in file, attributes) |
-| `src/researchos/link/frames.py` | group leaves that share a structure, and add means over seeds |
+| `src/researchos/link/addresses.py` | give every stored number an additive address, and add means over seeds ([decision](../adr/0001-link-whole-tables-with-additive-addresses.md)) |
 | `src/researchos/link/labels.py` | how alike two labels are |
 | `src/researchos/link/align.py` | find the pivot that explains a table |
 | `src/researchos/link/confidence.py` | how unlikely a match is by accident |
@@ -99,7 +99,7 @@ from other cells).
 
 ### Task 5: Frames and seeds
 
-**Consumes:** `Results`. **Produces:** `build_frames(results) -> list[Frame]`; a `Frame` has
+**Consumes:** `Results`. **Produces:** (replaced by `Index(leaves, system)`, see decision 1) a `Frame` had
 `attributes: dict[str, list[str]]`, `values: ndarray`, `sources: list[Source]`, where
 `Source(how: "value"|"mean"|"median"|"max"|"min"|"last", leaves: tuple[int, ...])`.
 
@@ -109,7 +109,7 @@ from other cells).
 
 ### Task 6: Alignment and confidence
 
-**Consumes:** `Table`, `list[Frame]`. **Produces:** `link_table(table, frames) -> TableLinks`; for each
+**Consumes:** `Table`, `list[Index]`. **Produces:** `link_table(table, indexes) -> list[Link]`; for each
 cell a `CellLink(source, scale, bits, status)` with status `supported`, `contradicted` or `unlinked`.
 
 - [ ] Failing tests on small worlds built in the test: grid table; grid printed sideways; percentages
