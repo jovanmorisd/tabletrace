@@ -9,12 +9,11 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Literal
 
-from researchos.link.align import Link
+from researchos.link.align import ENOUGH_TO_ACCUSE, Link
 
 Verdict = Literal["supported", "contradicted", "rounding", "unsure"]
 
 ENOUGH_TO_SUPPORT = 4.0  # bits; at 4 bits the best address is 16 times likelier than the next best
-ENOUGH_TO_ACCUSE = 6.0
 
 
 def verdict(link: Link) -> Verdict:

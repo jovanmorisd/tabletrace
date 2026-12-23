@@ -43,6 +43,7 @@ SAME_BITS = 6.0  # what it costs to say that two rows or columns print the very 
 MISSING_BITS = -5.0  # the address holds no number, which is as bad as holding another one
 SEEDS = 12  # starting points that are grown in each round
 MAX_BLOCKS = 8
+ENOUGH_TO_ACCUSE = 4.0  # bits: a mismatch counts when its row and column are 16 times likelier than others
 LEAST_BLOCK = 6.0  # bits below which a block may well be an accident
 _SCALE_HASH = {scale: 0 if scale == 1.0 else pair_hash("scale", str(scale)) for scale in SCALES}
 
@@ -121,7 +122,8 @@ def link_table(table: Table, indexes: Sequence[Index]) -> list[Link]:
         for link in links:
             place = (link.row, (link.col, link.part))
             old = found.get(place)
-            if not old or (link.agrees and not old.agrees and link.support > old.others):
+            # A number that breaks a strong pattern may still turn up somewhere else: that is no excuse.
+            if not old or (link.agrees and not old.agrees and old.others < ENOUGH_TO_ACCUSE):
                 found[place] = link
         explained = [(link.row, (link.col, link.part)) for link in links if link.agrees]
         if not explained:
@@ -375,7 +377,7 @@ class _Search:
         for cell, known, _ in cells:
             gains += np.where(cell.holds(offsets + np.uint64(known)), cell.match, 0.0)
         taken = {o.value for x, o in block.lines.items() if (x[1] is None) == (line[1] is None) and x != line}
-        best: list[tuple[float, _Offset, tuple[float, ...]]] = []
+        best: list[tuple[float, _Offset, dict[Line, float]]] = []
         # Many addresses may fit equally well. Those in the file already in use are the cheap ones.
         home = np.array(
             [self.index.file[near[0]] for _, _, o in few if (near := self._neighbour(block, line, o))]
@@ -384,16 +386,19 @@ class _Search:
         order = np.argsort(-gains - 6.0 * np.isin(offsets, np.concatenate(close)), kind="stable")
         for k in order[:10]:
             offset = int(offsets[k])
-            gain, cost, label, values = 0.0, 99.0, 0.0, []
+            gain, cost, label = 0.0, 99.0, 0.0
+            says: dict[Line, float] = {}  # what the table should print under this address
             for cell, known, other in cells:
                 address = (known + offset) % 2**64
                 hit = cell.find(address)
                 if hit is None:
-                    gain += cell.miss if self._stored(address) else MISSING_BITS
+                    if stored := self._stored(address):
+                        says[other] = float(self.index.values[stored[0]]) * stored[1]
+                    gain += cell.miss if stored else MISSING_BITS
                     continue
                 gain += cell.match
                 entry = int(cell.entry[hit])
-                values.append(float(self.index.values[entry]))
+                says[other] = float(self.index.values[entry]) * float(cell.scale[hit])
                 if cost == 99.0 and (near := self._neighbour(block, line, other)):
                     cost = log2(self.index.choices(near[0], entry)) + len(self.index.changed(near[0], entry))
                     if cell.scale[hit] != near[1]:
@@ -402,12 +407,18 @@ class _Search:
             if cost < 99.0:
                 shared = offset in taken
                 cost += SAME_BITS if shared else 0.0
-                best.append((gain - cost + label, _Offset(offset, cost, label, shared=shared), tuple(values)))
+                best.append((gain - cost + label, _Offset(offset, cost, label, shared=shared), says))
         if not best:
             return None
         best.sort(key=lambda option: -option[0])
-        total, winner, values_won = best[0]
-        rivals = [score for score, _, values in best[1:] if values != values_won]
+        total, winner, said = best[0]
+        # The same result stored twice is no rival: it has to say something visibly different.
+        size = {other: 2 * cell.number.half_unit for cell, _, other in cells}
+        rivals = [
+            score
+            for score, _, says in best[1:]
+            if any(abs(says[other] - said[other]) > size[other] for other in says.keys() & said.keys())
+        ]
         winner.margin = total - max(rivals, default=0.0)
         return (total, winner) if total > 0 else None
 
