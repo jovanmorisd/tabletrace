@@ -1,0 +1,21 @@
+{
+ "caught": 241,
+ "caught drift": 56,
+ "caught in linked rows": 227,
+ "caught neighbour": 42,
+ "caught swap": 89,
+ "caught typo": 54,
+ "labelled": 902,
+ "linked copy": 197,
+ "linked extra": 44,
+ "linked right": 657,
+ "papers": 11,
+ "planted": 327,
+ "planted drift": 68,
+ "planted in linked rows": 267,
+ "planted neighbour": 61,
+ "planted swap": 128,
+ "planted tables": 148,
+ "planted typo": 70,
+ "unsure labelled": 13
+}

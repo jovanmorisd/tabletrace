@@ -41,3 +41,9 @@ Code: `src/researchos/link/addresses.py`, `align.py`, `words.py`, `confidence.py
   runs and cannot be checked by themselves.
 - Macros written by the author: exact links, but more work for every author. This is the fallback if
   automatic linking misses its targets.
+
+## What the measurements said
+
+Later the same day, a Claude agent caught 28 of 28 planted mistakes in five held-out papers, where this linker
+caught 19, both without a false accusation. See the [report](../reports/phase-0.md). The linker is still useful for
+the links it is sure of, but it should not be the only source of links.
