@@ -30,6 +30,7 @@ import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 QUERIES = [
     '"begin{tabular}" seeds filename:main.tex path:paper',
@@ -64,7 +65,7 @@ def gh(args: list[str], stdin: str | None = None) -> str:
     return done.stdout
 
 
-def graphql(query: str) -> dict:
+def graphql(query: str) -> dict[str, Any]:
     try:
         return json.loads(gh(["graphql", "--input", "-"], json.dumps({"query": query}))).get("data") or {}
     except (json.JSONDecodeError, subprocess.TimeoutExpired):
@@ -88,7 +89,7 @@ def search(query: str) -> set[str]:
     return {line for line in out.splitlines() if re.fullmatch(r"[\w.-]+/[\w.-]+", line)}
 
 
-def describe(names: list[str]) -> dict[str, dict]:
+def describe(names: list[str]) -> dict[str, dict[str, Any]]:
     parts = []
     for i, name in enumerate(names):
         owner, repo = name.split("/")
@@ -194,11 +195,11 @@ def stored_values(path: str, text: str) -> list[float]:
     return values
 
 
-def seed_means(rows: list[dict]) -> list[float]:
+def seed_means(rows: list[dict[str, Any]]) -> list[float]:
     """Means over rows that differ only in a seed-like column."""
     if not rows or not any(SEEDLIKE.match(str(k)) for k in rows[0]):
         return []
-    groups: dict[tuple, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    groups: dict[tuple[str, ...], dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     for row in rows[:20_000]:
         key = tuple(str(v) for k, v in row.items() if not SEEDLIKE.match(str(k)) and number(v) is None)
         for k, v in row.items():
@@ -219,7 +220,7 @@ def share_found(numbers: list[tuple[float, float]], pool: list[float]) -> float:
     return sum(found(x, u) for x, u in numbers) / len(numbers) if numbers else 0.0
 
 
-def examine(info: dict) -> dict | None:
+def examine(info: dict[str, Any]) -> dict[str, Any] | None:
     name, commit = info["nameWithOwner"], info["defaultBranchRef"]["target"]["oid"]
     files = list_files(name, commit)
     tex = sorted((p for p, s in files if p.lower().endswith((".tex", ".ltx")) and 200 < s < MAX_FILE))[:25]
@@ -296,7 +297,7 @@ def main(output: Path) -> None:
     )
 
 
-def safe_examine(info: dict) -> dict | None:
+def safe_examine(info: dict[str, Any]) -> dict[str, Any] | None:
     try:
         return examine(info)
     except (subprocess.TimeoutExpired, KeyError, TypeError, ValueError) as error:

@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).parent
 CANDIDATES = HERE / "real" / "candidates.json"
@@ -38,7 +39,7 @@ KEEP = (
 )
 
 
-def draw_order(projects: list[dict]) -> dict[str, list[str]]:
+def draw_order(projects: list[dict[str, Any]]) -> dict[str, list[str]]:
     """Shuffle eligible projects, one per owner, alternating between starred and other projects."""
     eligible = [
         p for p in projects
@@ -46,7 +47,8 @@ def draw_order(projects: list[dict]) -> dict[str, list[str]]:
     ]  # fmt: skip
     random.Random(SEED).shuffle(eligible)
     owners: set[str] = set()
-    starred, other = [], []
+    starred: list[str] = []
+    other: list[str] = []
     for p in eligible:
         owner = p["project"].split("/")[0].lower()
         if owner not in owners:

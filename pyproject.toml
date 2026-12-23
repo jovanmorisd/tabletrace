@@ -27,11 +27,16 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "PT", "RUF", "C4"]
-ignore = ["RUF001", "RUF002", "RUF003"]  # papers are full of characters such as ± and −
+# Papers are full of characters such as ± and −. "assert x and x.y" is how a test narrows a type.
+ignore = ["RUF001", "RUF002", "RUF003", "PT018"]
 
 [tool.mypy]
 strict = true
 files = ["src", "bench"]
+
+[[tool.mypy.overrides]]
+module = ["pylatexenc.*", "scipy.*"]
+ignore_missing_imports = true
 
 [dependency-groups]
 dev = [
