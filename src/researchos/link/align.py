@@ -452,6 +452,11 @@ class _Search:
         links: list[Link] = []
         places = self._places(block)
         bits = {place: self._bits(block, place) for place in places}
+        start = {(block.anchor[0], None), (-1, block.anchor[1])}
+        # The number the search began with had no rivals to beat, so it is only as sure as the rest.
+        surest = max(
+            (offset.margin for line, offset in block.lines.items() if line not in start), default=0.0
+        )
         for place in places:
             row, part = place
             address = self._address(block, place)
@@ -470,8 +475,9 @@ class _Search:
                 offset = block.lines[line]
                 mine = [b for p, b in bits.items() if (p[0] == row if line[1] is None else p[1] == part)]
                 total = sum(mine) - offset.cost + offset.label
-                support = min(support, total, offset.margin)
-                others = min(others, total - bits[place], offset.margin - max(bits[place], 0.0))
+                margin = surest if line in start else offset.margin
+                support = min(support, total, margin)
+                others = min(others, total - bits[place], margin - max(bits[place], 0.0))
             links.append(
                 Link(
                     self.table.name,

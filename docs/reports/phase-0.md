@@ -28,6 +28,9 @@ reviewed, which favours the linker, so the first figure is the stricter one.
 
 *Linked rows* are rows in which at least two other numbers were linked with confidence.
 
+*Later change.* On 24 December one fix made the linker less sure of the number its search starts from. The eleven papers were
+scored again, and every figure stayed the same.
+
 ## Against simple checks
 
 Both baselines ran on ten of the eleven papers (without `cloud_studio`, to keep the run short), with one round of

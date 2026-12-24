@@ -25,7 +25,8 @@ Choices are paid for in the same currency. Picking one of `k` possible offsets c
 idea of *minimum description length*: a good explanation is one that is shorter than the data it explains.
 
 A link's `support` is the evidence for its row or its column, whichever is weaker, and never more than the lead
-over the next best different answer. `others` is the same without the number itself. It answers the question
+over the next best different answer. The number the search starts from has no rivals, so its lead is that of the
+best other row or column. `others` is the same without the number itself. It answers the question
 that matters for an accusation: how sure would we be of this place if this number were not there?
 
 ## In the code
