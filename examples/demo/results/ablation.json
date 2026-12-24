@@ -1,0 +1,22 @@
+{
+  "no_score": {
+    "cifar100": 0.7978,
+    "food101": 0.86253,
+    "patches_kept": 0.5221
+  },
+  "no_schedule": {
+    "cifar100": 0.80369,
+    "food101": 0.86742,
+    "patches_kept": 0.4608
+  },
+  "no_distill": {
+    "cifar100": 0.81085,
+    "food101": 0.87195,
+    "patches_kept": 0.4441
+  },
+  "full_method": {
+    "cifar100": 0.82433,
+    "food101": 0.88539,
+    "patches_kept": 0.4119
+  }
+}

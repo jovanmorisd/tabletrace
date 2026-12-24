@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchOS: check a paper's numbers against its results</title>
+<meta name="description" content="A free command-line tool that finds the numbers in a LaTeX paper that no longer match the experiment results.">
+<style>
+:root {
+  --desk: #d5dee6; --page: #fff; --ink: #14233b; --quiet: #4d5d72; --blue: #1d5a94; --red: #c21f30; --line: #b9c5d1;
+  --paper-type: Cambria, "Iowan Old Style", "Palatino Linotype", "Liberation Serif", Georgia, serif;
+  --tool-type: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem); background: var(--desk); color: var(--ink); font: 1.0625rem/1.6 var(--tool-type); }
+body > * { max-width: 78rem; margin-inline: auto; }
+h1 { margin: 0; max-width: 20ch; font: 400 clamp(2.3rem, 1.4rem + 4vw, 4.4rem)/1.04 var(--paper-type); letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 0 0 .75rem; font: 400 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.2 var(--paper-type); }
+p { max-width: 66ch; margin: 0 0 1rem; }
+a { color: var(--blue); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.lead { margin: 0; font-size: 1.15rem; max-width: 56ch; }
+header { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem 3rem; align-items: end; margin-bottom: 2.5rem; }
+figure { margin-bottom: 4.5rem; }
+iframe { display: block; width: 100%; height: min(58rem, 92vh); border: 1px solid var(--line); background: var(--desk); }
+figcaption { margin-top: .75rem; color: var(--quiet); max-width: 80ch; }
+section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: .75rem 3rem; margin-bottom: 4rem; }
+section h2 { text-wrap: balance; }
+.sheet { background: var(--page); padding: clamp(1.25rem, 4vw, 3.5rem); box-shadow: 0 1px 2px #14233b33, 0 12px 32px #14233b1f; }
+.sheet section:last-child { margin-bottom: 0; }
+.scroll { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; border-block: 2px solid var(--ink); font: 1.05rem/1.4 var(--paper-type); }
+caption { text-align: left; padding-bottom: .75rem; }
+th { font-weight: 400; text-align: left; } td { text-align: center; }
+th, td { padding: .4rem 1rem; } thead > tr > * { border-bottom: 1px solid var(--ink); }
+pre { overflow-x: auto; margin: 0 0 1rem; padding: 1rem 1.25rem; border-left: 3px solid var(--ink); background: #eef2f6; font: .95rem/1.6 Consolas, "Liberation Mono", monospace; }
+li { max-width: 66ch; margin-bottom: .4rem; } ul { padding-left: 1.2rem; }
+@media (max-width: 56rem) { section { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { iframe { display: none; }
+  figcaption a { display: block; margin-top: 1rem; padding: .8rem 1rem; background: var(--ink); color: #fff; text-align: center; text-decoration: none; } figcaption { margin-top: 0; } th, td { padding-inline: .5rem; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Does your paper still match your results?</h1>
+<p class="lead">You rerun an experiment, and one old number stays in Table 2. This tool finds it. It reads the LaTeX and the result files, works out which experiment each number came from, and marks the ones that don't agree.</p>
+</header>
+
+<figure>
+<iframe src="sample-report.html" title="Report for the sample paper"></iframe>
+<figcaption>The real report for a sample paper. Select any number to see where it came from. The paper and its results are invented, with four problems planted in them. <a href="sample-report.html">Open the report on its own page</a></figcaption>
+</figure>
+
+<main class="sheet">
+<section>
+<h2>How it finds the right experiment</h2>
+<div>
+<p>One number proves little: 82.8 can turn up in many places in a results folder. A whole table is different. If moving one column to the right always means going from CIFAR-10 to CIFAR-100, every row must make the same step in the result files.</p>
+<p>The tool gives each stored number an address that can be added and subtracted, then searches for the steps that explain the most cells at once. A number is only marked as wrong when the other numbers in its row and column settle where it belongs. When the evidence is thin, it says so.</p>
+<p>No AI model is involved. The same files always give the same answer, and nothing leaves your computer.</p>
+</div>
+</section>
+
+<section>
+<h2>How well it works</h2>
+<div>
+<p>It was tested on eleven real papers from public projects that were kept aside during development, with mistakes planted in copies of their tables.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Benchmark results">
+<table>
+<caption>The simple check looks up each number on its own. It ran on ten of the papers.</caption>
+<thead><tr><th scope="col">Measure</th><td>This tool</td><td>Simple check</td></tr></thead>
+<tbody>
+<tr><th scope="row">Links to the right experiment</th><td>95.1%</td><td>89.6%</td></tr>
+<tr><th scope="row">Planted mistakes caught</th><td>73.7%</td><td>24.7%</td></tr>
+<tr><th scope="row">Correct numbers called wrong, per paper</th><td>0</td><td>7.2</td></tr>
+</tbody>
+</table>
+</div>
+<p>An AI agent does better at finding mistakes. On five of these papers, a Claude agent caught all 28 planted mistakes and this tool caught 19. Neither accused a correct number. The agent used about 440,000 tokens for that. This tool takes seconds, costs nothing and works offline.</p>
+</div>
+</section>
+
+<section>
+<h2>Try it</h2>
+<div>
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a> and a copy of the code. From its folder:</p>
+<pre>uv run researchos check examples/demo/paper examples/demo/results</pre>
+<p>For your own work, give it the folder with the paper and the folder with the results. It reads JSON, JSONL, CSV and TSV files.</p>
+</div>
+</section>
+
+<section>
+<h2>What it can't do</h2>
+<div>
+<ul>
+<li>It checks numbers in tables, not in sentences or figures.</li>
+<li>It misses about one mistake in four, mostly in small tables where little surrounds the number.</li>
+<li>A number copied from another paper can match one of your results by accident.</li>
+<li>It reads LaTeX only, not PDF or Word.</li>
+<li>Claude labelled the test papers and nobody has checked the labels yet, so treat the accuracy figures with care.</li>
+</ul>
+</div>
+</section>
+</main>
+</body>
+</html>

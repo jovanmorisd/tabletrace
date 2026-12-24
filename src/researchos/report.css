@@ -1,0 +1,82 @@
+/* A proof on a desk: the paper is set like a paper, and everything the tool says is in its own voice. */
+:root {
+  --desk: #d5dee6;
+  --page: #ffffff;
+  --ink: #14233b;
+  --quiet: #55657a;
+  --blue: #2a6fb0;
+  --red: #c21f30;
+  --line: #b9c5d1;
+  --paper-type: Cambria, "Iowan Old Style", "Palatino Linotype", "Liberation Serif", Georgia, serif;
+  --tool-type: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2.5rem clamp(1rem, 4vw, 4rem); background: var(--desk); color: var(--ink);
+  font: 1rem/1.5 var(--tool-type); }
+header, main { max-width: 78rem; margin-inline: auto; }
+h1 { margin: 0; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); line-height: 1.15; font-weight: 600;
+  letter-spacing: -.015em; text-wrap: balance; }
+header p { margin: .5rem 0 1.25rem; max-width: 60ch; }
+h2 { margin: 0 0 .5rem; font-size: 1.1rem; line-height: 1.3; font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-bottom: 1.75rem; }
+.legend .mark.wrong { margin: -.1em .1em -.1em 0; }
+.mark { display: inline-block; padding: .05em .1em; border-bottom: 2px solid transparent; line-height: 1.25;
+  font-variant-numeric: tabular-nums; }
+.mark.match { border-bottom: 1px solid var(--blue); }
+.mark.rounding { border-bottom: 2px dotted var(--red); }
+.mark.unsure { border-bottom: 2px dashed var(--quiet); }
+.mark.not-found { color: var(--quiet); }
+.mark.wrong { color: var(--red); border: 2px solid var(--red); border-radius: 52% 48% 55% 45% / 60% 52% 48% 40%;
+  padding: .05em .45em; margin: -.1em -.2em; font-weight: 600; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2rem; align-items: start; }
+.paper { background: var(--page); padding: clamp(1.25rem, 3vw, 3rem); box-shadow: 0 1px 2px #14233b33, 0 12px 32px #14233b1f; }
+.problems { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.problem { display: grid; grid-template-columns: 5rem 1fr; gap: .75rem; align-items: start; width: 100%;
+  padding: .6rem .25rem; text-align: left; }
+.problem .mark { justify-self: start; margin: 0; }
+.problem b { display: block; font-weight: 600; }
+.problem:hover, .problem[aria-pressed="true"] { background: #e9f0f7; }
+
+.scroll { overflow-x: auto; margin-bottom: 2.75rem; }
+table { border-collapse: collapse; margin-inline: auto; font: 1.05rem/1.4 var(--paper-type);
+  border-block: 2px solid var(--ink); }
+caption { padding-bottom: .75rem; text-align: left; text-wrap: pretty; }
+th { font-weight: 400; text-align: left; }
+td, th { padding: .32rem .8rem; }
+td, th[scope="col"]:not(:first-child) { text-align: center; }
+.ruled > * { border-top: 1px solid var(--ink); }
+table button:hover, table button[aria-pressed="true"] { background: #dbe8f4; }
+
+aside { position: sticky; top: 1.5rem; padding-top: .25rem; border-top: 2px solid var(--ink); overflow-wrap: anywhere; }
+aside p { margin: 0 0 .75rem; }
+.verdict { margin-top: .5rem; color: var(--quiet); }
+.verdict.wrong, .verdict.rounding { color: var(--red); font-weight: 600; }
+.verdict.match { color: #1d5a94; font-weight: 600; }
+.note { font-size: .875rem; color: var(--quiet); }
+dl { margin: 1rem 0 0; font-size: .925rem; }
+dt { color: var(--quiet); }
+dd { margin: 0 0 .6rem; }
+svg { display: block; width: 100%; margin: .75rem 0 .25rem; font: 600 13px var(--tool-type); }
+svg line { stroke: var(--quiet); }
+svg circle { fill: var(--blue); fill-opacity: .75; }
+svg path { stroke-width: 2.5; }
+path.printed { stroke: var(--red); } text.printed { fill: var(--red); }
+.match .printed { stroke: var(--blue); } .match text.printed { stroke: none; fill: var(--blue); }
+path.stored { stroke: var(--ink); } text.stored { fill: var(--ink); }
+details { margin-top: 1rem; } summary { cursor: pointer; }
+
+@media (max-width: 60rem) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  aside { position: sticky; top: auto; bottom: 0; max-height: 38vh; overflow-y: auto; padding: .5rem 1rem 1rem;
+    margin-inline: calc(-1 * clamp(1rem, 4vw, 4rem)); background: var(--desk); box-shadow: 0 -8px 24px #14233b26; }
+  .scroll { scroll-margin-bottom: 38vh; }
+  td, th { padding-inline: .5rem; }
+}
+@media print {
+  body { background: none; padding: 0; } aside { display: none; } main { display: block; } .paper { box-shadow: none; padding: 0; }
+}

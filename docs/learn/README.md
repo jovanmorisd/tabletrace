@@ -9,5 +9,8 @@ the trade-offs, exercises, and interview questions with answers. Read them in or
 3. [Finding the experiment behind a table](03-linking-as-address-search.md)
 4. [Evidence measured in bits](04-evidence-in-bits.md)
 5. [Measuring whether it works](05-evaluation.md)
+6. [From links to a report people can trust](06-command-and-report.md)
+
+Then practise with the [interview questions](../interview.md).
 
 Why the design is the way it is: [decision records](../adr/).
