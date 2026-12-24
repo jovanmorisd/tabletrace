@@ -72,3 +72,37 @@ text, so the command removes characters that can't be printed.
   exactly one.
 - *Why isn't "not found" an error?* Numbers copied from other papers and settings such as "32 channels" have no source in the
   results. Calling them wrong would bury the real mistakes.
+
+## The 3D scene on the demo page
+
+**Problem.** "The linker compares printed and stored values" is hard to picture. The scene shows it: a block is a stored
+result, the solid number on it is the printed one, and a wrong number doesn't rest on its block. The code is in
+`docs/scene.js`.
+
+**From numbers to positions.** Column and row give the place on the floor. The stored value gives the height:
+
+    height = 0.55 + (value - 77.5) / 20 * 2.3
+
+At that scale the mistake in 83.3 would be almost invisible, because 0.5 points is only 0.06 units. So the gap has its own
+scale of 1.5 units for each point, and the page says that gaps are drawn larger than life. The five balls use the same
+scale, which is why the highest one is about level with the number: 83.3 is that run. In the wider views the gap is drawn at
+less than half of that, or the red number would cover the one behind it.
+
+**Making solid digits.** `docs/digits.js` holds the outline of each digit as a list of points, plus one list for each hole.
+Three.js pushes the outline back to give it thickness. The numbers turn to face you as the camera moves, so they stay readable.
+
+**Moving the camera.** Each part of the page has a view: an angle, a target and how much must fit on screen. Scrolling picks
+a point between two views. In every frame the camera covers part of the distance that is left:
+
+    next = now + (goal - now) * (1 - exp(-rate * dt))
+
+Using the time since the last frame, `dt`, makes the movement take equally long on a slow and a fast screen.
+
+**Saving power.** A frame is drawn only while something is moving and the scene is visible. Once it settles, nothing runs.
+
+**One source of data.** The scene reads the values from the HTML table on the page. A test compares that table with the
+output of `check`, so the page can't show something the tool didn't find. If 3D isn't available, a picture takes its place
+and the table still works.
+
+**Interview question.** Why not use 3D for the report too? You read a report closely, and it can hold hundreds of numbers.
+It borrows the white and red from the scene but stays flat, needs no library and works as one offline file.

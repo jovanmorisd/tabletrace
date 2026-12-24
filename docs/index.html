@@ -5,95 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TableTrace: check a paper's numbers against its results</title>
 <meta name="description" content="A free command-line tool that finds the numbers in a LaTeX paper that no longer match the experiment results.">
-<style>
-:root {
-  --desk: #d5dee6; --page: #fff; --ink: #14233b; --quiet: #4d5d72; --blue: #1d5a94; --red: #c21f30; --line: #b9c5d1;
-  --paper-type: Cambria, "Iowan Old Style", "Palatino Linotype", "Liberation Serif", Georgia, serif;
-  --tool-type: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
-}
-* { box-sizing: border-box; }
-body { margin: 0; padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem); background: var(--desk); color: var(--ink); font: 1.0625rem/1.6 var(--tool-type); }
-body > * { max-width: 78rem; margin-inline: auto; }
-h1 { margin: 0; max-width: 20ch; font: 400 clamp(2.3rem, 1.4rem + 4vw, 4.4rem)/1.04 var(--paper-type); letter-spacing: -.02em; text-wrap: balance; }
-h2 { margin: 0 0 .75rem; font: 400 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.2 var(--paper-type); }
-p { max-width: 66ch; margin: 0 0 1rem; }
-a { color: var(--blue); text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.lead { margin: 0; font-size: 1.15rem; max-width: 56ch; }
-header { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem 3rem; align-items: end; margin-bottom: 2.5rem; }
-figure { margin-bottom: 4.5rem; }
-iframe { display: block; width: 100%; height: min(58rem, 92vh); border: 1px solid var(--line); background: var(--desk); }
-figcaption { margin-top: .75rem; color: var(--quiet); max-width: 80ch; }
-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: .75rem 3rem; margin-bottom: 4rem; }
-section h2 { text-wrap: balance; }
-.sheet { background: var(--page); padding: clamp(1.25rem, 4vw, 3.5rem); box-shadow: 0 1px 2px #14233b33, 0 12px 32px #14233b1f; }
-.sheet section:last-child { margin-bottom: 0; }
-.scroll { overflow-x: auto; margin: 1.5rem 0; }
-table { border-collapse: collapse; border-block: 2px solid var(--ink); font: 1.05rem/1.4 var(--paper-type); }
-caption { text-align: left; padding-bottom: .75rem; }
-th { font-weight: 400; text-align: left; } td { text-align: center; }
-th, td { padding: .4rem 1rem; } thead > tr > * { border-bottom: 1px solid var(--ink); }
-pre { overflow-x: auto; margin: 0 0 1rem; padding: 1rem 1.25rem; border-left: 3px solid var(--ink); background: #eef2f6; font: .95rem/1.6 Consolas, "Liberation Mono", monospace; }
-li { max-width: 66ch; margin-bottom: .4rem; } ul { padding-left: 1.2rem; }
-@media (max-width: 56rem) { section { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 40rem) { iframe { display: none; }
-  figcaption a { display: block; margin-top: 1rem; padding: .8rem 1rem; background: var(--ink); color: #fff; text-align: center; text-decoration: none; } figcaption { margin-top: 0; } th, td { padding-inline: .5rem; } }
-</style>
+<meta property="og:image" content="https://jovanmorisd.github.io/tabletrace/scene.jpg">
+<meta name="theme-color" content="#dfe2e5">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="scene.js"></script>
+<noscript><style>#stage { background: #dfe2e5 url("scene.jpg") center / cover; }</style></noscript>
 </head>
 <body>
-<header>
-<h1>Does your paper still match your results?</h1>
-<p class="lead">You rerun an experiment, and one old number stays in Table 2. This tool finds it. It reads the LaTeX and the result files, works out which experiment each number came from, and marks the ones that don't agree.</p>
-</header>
+<div id="stage" aria-hidden="true">
+<span class="tag" id="number">Number in the paper</span><span class="tag" id="block">Stored result</span>
+<span class="tag hot" id="printed">83.3 in the paper</span><span class="tag" id="average">82.8 average of five runs</span>
+</div>
+<nav aria-label="Main"><strong>TableTrace</strong><a href="#try">Try it</a><a href="https://github.com/jovanmorisd/tabletrace">GitHub</a></nav>
 
-<figure>
-<iframe src="sample-report.html" title="Report for the sample paper"></iframe>
-<figcaption>The real report for a sample paper. Select any number to see where it came from. The paper and its results are invented, with four problems planted in them. <a href="sample-report.html">Open the report on its own page</a></figcaption>
-</figure>
-
-<main class="sheet">
+<main>
+<div class="story">
 <section>
-<h2>How it finds the right experiment</h2>
-<div>
-<p>One number proves little: 82.8 can turn up in many places in a results folder. A whole table is different. If moving one column to the right always means going from CIFAR-10 to CIFAR-100, every row must make the same step in the result files.</p>
-<p>The tool gives each stored number an address that can be added and subtracted, then searches for the steps that explain the most cells at once. A number is only marked as wrong when the other numbers in its row and column settle where it belongs. When the evidence is thin, it says so.</p>
-<p>No AI model is involved. The same files always give the same answer, and nothing leaves your computer.</p>
+<div class="words wide">
+<h1>Find the number that doesn't fit</h1>
+<p>TableTrace checks the tables in your LaTeX paper against your experiment results, and shows you which numbers no longer match.</p>
+<div class="actions"><a class="key" href="sample-report.html">Open a sample report</a><a href="#explore">Explore this table</a></div>
 </div>
 </section>
 
 <section>
-<h2>How well it works</h2>
-<div>
-<p>It was tested on eleven real papers from public projects that were kept aside during development, with mistakes planted in copies of their tables.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Benchmark results">
-<table>
-<caption>The simple check looks up each number on its own. It ran on ten of the papers.</caption>
-<thead><tr><th scope="col">Measure</th><td>This tool</td><td>Simple check</td></tr></thead>
+<div class="words">
+<h2>Every number should rest on a result</h2>
+<p>Each number is printed in the paper. The block under it is the result stored in your files. When they agree, the number stands right on its block.</p>
+</div>
+</section>
+
+<section>
+<div class="words">
+<h2>The rest of the table shows where it belongs</h2>
+<p>One number alone proves little, because 82.8 can turn up all over a results folder. But a row is one method and a column is one dataset. When the other numbers in both are settled, this one has only one place left to come from.</p>
+</div>
+</section>
+
+<section>
+<div class="words">
+<h2>This one is the best run, not the average</h2>
+<p>The table promises the mean of five runs, which is 82.8. The paper prints 83.3, the highest of the five. Each ball is one run, and the gaps are drawn larger than life.</p>
+</div>
+</section>
+
+<section id="explore">
+<div class="panel">
+<h2>Pick a number</h2>
+<p>Here is the table as the paper prints it. Choose a number here or in the scene. Drag the scene to turn it.</p>
+<table id="numbers"><caption class="hidden">Test accuracy (%), mean of 5 seeds</caption>
+<thead><tr><th scope="col"><span class="hidden">Method</span></th><th scope="col">CIFAR-10</th><th scope="col">CIFAR-100</th><th scope="col">SVHN</th><th scope="col">Food-101</th></tr></thead>
 <tbody>
-<tr><th scope="row">Links to the right experiment</th><td>95.1%</td><td>89.6%</td></tr>
-<tr><th scope="row">Planted mistakes caught</th><td>73.7%</td><td>24.7%</td></tr>
-<tr><th scope="row">Correct numbers called wrong, per paper</th><td>0</td><td>7.2</td></tr>
+<tr><th scope="row">Published result</th>
+<td><button type="button" data-status="unsure" data-stored="93.436" data-runs="" data-verdict="Unsure" data-name="Published result, CIFAR-10" data-why="The results hold 93.436, but too little around it confirms that this is the source.">93.4</button></td>
+<td><button type="button" data-status="not found" data-stored="" data-runs="" data-verdict="Not found" data-name="Published result, CIFAR-100" data-why="No stored number explains this one. It may come from another paper, or its file is missing.">79.7</button></td>
+<td><button type="button" data-status="unsure" data-stored="95.764" data-runs="" data-verdict="Unsure" data-name="Published result, SVHN" data-why="The results hold 95.764, but too little around it confirms that this is the source.">95.8</button></td>
+<td><button type="button" data-status="unsure" data-stored="86.253" data-runs="" data-verdict="Unsure" data-name="Published result, Food-101" data-why="The results hold 86.253, but too little around it confirms that this is the source.">86.3</button></td></tr>
+<tr><th scope="row">All patches</th>
+<td><button type="button" data-status="match" data-stored="93.9814" data-runs="93.672 94.232 94.448 93.92 93.635" data-verdict="Matches" data-name="All patches, CIFAR-10" data-why="The results give 93.9814 (mean of 5 values).">94.0</button></td>
+<td><button type="button" data-status="match" data-stored="81.1298" data-runs="81.177 81.367 81.584 80.774 80.747" data-verdict="Matches" data-name="All patches, CIFAR-100" data-why="The results give 81.1298 (mean of 5 values).">81.1</button></td>
+<td><button type="button" data-status="match" data-stored="96.0516" data-runs="96.047 95.966 96.337 96.144 95.764" data-verdict="Matches" data-name="All patches, SVHN" data-why="The results give 96.0516 (mean of 5 values).">96.1</button></td>
+<td><button type="button" data-status="match" data-stored="87.406" data-runs="87.304 88.3 87.299 87.125 87.002" data-verdict="Matches" data-name="All patches, Food-101" data-why="The results give 87.406 (mean of 5 values).">87.4</button></td></tr>
+<tr><th scope="row">Random drop</th>
+<td><button type="button" data-status="match" data-stored="91.636" data-runs="91.662 91.679 91.508 91.607 91.724" data-verdict="Matches" data-name="Random drop, CIFAR-10" data-why="The results give 91.636 (mean of 5 values).">91.6</button></td>
+<td><button type="button" data-status="match" data-stored="77.9792" data-runs="78.158 78.299 77.989 77.289 78.161" data-verdict="Matches" data-name="Random drop, CIFAR-100" data-why="The results give 77.9792 (mean of 5 values).">78.0</button></td>
+<td><button type="button" data-status="match" data-stored="93.1666" data-runs="92.939 93.375 92.92 93.436 93.163" data-verdict="Matches" data-name="Random drop, SVHN" data-why="The results give 93.1666 (mean of 5 values).">93.2</button></td>
+<td><button type="button" data-status="match" data-stored="84.715" data-runs="84.581 85.661 84.489 84.801 84.043" data-verdict="Matches" data-name="Random drop, Food-101" data-why="The results give 84.715 (mean of 5 values).">84.7</button></td></tr>
+<tr><th scope="row">Fixed grid</th>
+<td><button type="button" data-status="match" data-stored="92.6226" data-runs="92.469 92.802 92.537 92.699 92.606" data-verdict="Matches" data-name="Fixed grid, CIFAR-10" data-why="The results give 92.6226 (mean of 5 values).">92.6</button></td>
+<td><button type="button" data-status="match" data-stored="79.1748" data-runs="78.815 79.364 78.883 79.822 78.99" data-verdict="Matches" data-name="Fixed grid, CIFAR-100" data-why="The results give 79.1748 (mean of 5 values).">79.2</button></td>
+<td><button type="button" data-status="rounding" data-stored="94.4788" data-runs="94.576 94.337 94.67 94.125 94.686" data-verdict="Rounding" data-name="Fixed grid, SVHN" data-why="The results give 94.4788 (mean of 5 values), which rounds to 94.5. The paper prints 94.4.">94.4</button></td>
+<td><button type="button" data-status="match" data-stored="85.6874" data-runs="85.565 86.051 85.827 85.658 85.336" data-verdict="Matches" data-name="Fixed grid, Food-101" data-why="The results give 85.6874 (mean of 5 values).">85.7</button></td></tr>
+<tr><th scope="row">Top-k</th>
+<td><button type="button" data-status="match" data-stored="93.6078" data-runs="93.663 93.558 93.968 93.262 93.588" data-verdict="Matches" data-name="Top-k, CIFAR-10" data-why="The results give 93.6078 (mean of 5 values).">93.6</button></td>
+<td><button type="button" data-status="match" data-stored="80.3024" data-runs="80.439 80.361 80.335 80.325 80.052" data-verdict="Matches" data-name="Top-k, CIFAR-100" data-why="The results give 80.3024 (mean of 5 values).">80.3</button></td>
+<td><button type="button" data-status="match" data-stored="95.241" data-runs="94.769 94.986 95.331 95.653 95.466" data-verdict="Matches" data-name="Top-k, SVHN" data-why="The results give 95.241 (mean of 5 values).">95.2</button></td>
+<td><button type="button" data-status="match" data-stored="86.817" data-runs="86.942 86.845 86.818 86.637 86.843" data-verdict="Matches" data-name="Top-k, Food-101" data-why="The results give 86.817 (mean of 5 values).">86.8</button></td></tr>
+<tr><th scope="row">Sparrow (ours)</th>
+<td><button type="button" data-status="match" data-stored="95.2486" data-runs="95.662 94.927 94.799 95.728 95.127" data-verdict="Matches" data-name="Sparrow (ours), CIFAR-10" data-why="The results give 95.2486 (mean of 5 values).">95.2</button></td>
+<td><button type="button" data-status="wrong" data-stored="82.7956" data-runs="82.791 82.757 82.054 83.303 83.073" data-verdict="Doesn't match" data-name="Sparrow (ours), CIFAR-100" data-why="The paper prints 83.3. The results give 82.8 (mean of 5 values). 83.3 is the highest single run.">83.3</button></td>
+<td><button type="button" data-status="match" data-stored="96.705" data-runs="96.763 96.964 96.745 96.391 96.662" data-verdict="Matches" data-name="Sparrow (ours), SVHN" data-why="The results give 96.705 (mean of 5 values).">96.7</button></td>
+<td><button type="button" data-status="match" data-stored="88.7554" data-runs="88.633 88.893 88.751 88.523 88.977" data-verdict="Matches" data-name="Sparrow (ours), Food-101" data-why="The results give 88.7554 (mean of 5 values).">88.8</button></td></tr>
 </tbody>
 </table>
-</div>
-<p>An AI agent does better at finding mistakes. On five of these papers, a Claude agent caught all 28 planted mistakes and this tool caught 19. Neither accused a correct number. The agent used about 440,000 tokens for that. This tool takes seconds, costs nothing and works offline.</p>
+<div id="answer" aria-live="polite"><b>Doesn't match: 83.3</b><p>Sparrow (ours), CIFAR-100. The paper prints 83.3. The results give 82.8 (mean of 5 values). 83.3 is the highest single run.</p></div>
 </div>
 </section>
+</div>
 
+<div class="facts">
 <section>
-<h2>Try it</h2>
-<div>
-<p>You need <a href="https://docs.astral.sh/uv/">uv</a> and Git. The code is <a href="https://github.com/jovanmorisd/tabletrace">on GitHub</a>, free under the Apache 2.0 licence.</p>
-<pre>git clone https://github.com/jovanmorisd/tabletrace
+<h2>How well it works</h2>
+<p>It was tested on eleven real papers kept aside during development, with mistakes planted in copies of their tables. The simple check looks up each number on its own. It ran on ten of the papers.</p>
+<ul class="race">
+<li><h3>Links to the right experiment</h3>
+<div class="bar"><i style="--v:95.1"></i><span><strong>95.1%</strong>TableTrace</span></div><div class="bar"><i style="--v:89.6"></i><span><strong>89.6%</strong>Simple check</span></div></li>
+<li><h3>Planted mistakes caught</h3>
+<div class="bar"><i style="--v:73.7"></i><span><strong>73.7%</strong>TableTrace</span></div><div class="bar"><i style="--v:24.7"></i><span><strong>24.7%</strong>Simple check</span></div></li>
+<li><h3>Correct numbers called wrong, per paper</h3>
+<div class="bar"><i style="--v:0"></i><span><strong>0</strong>TableTrace</span></div><div class="bar"><i style="--v:72"></i><span><strong>7.2</strong>Simple check</span></div></li>
+</ul>
+<p class="agent">An AI agent does better at finding mistakes. On five of these papers, a Claude agent caught all 28 planted mistakes and TableTrace caught 19. The agent used about 440,000 tokens. TableTrace takes seconds, costs nothing and works offline.</p>
+</section>
+
+<section id="try">
+<h2>Run it on the sample paper</h2>
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a> and Git.</p>
+<pre tabindex="0" role="region" aria-label="Commands">git clone https://github.com/jovanmorisd/tabletrace
 cd tabletrace
 uv run tabletrace check examples/demo/paper examples/demo/results</pre>
-<p>For your own work, give it the folder with the paper and the folder with the results. It reads JSON, JSONL, CSV and TSV files.</p>
-</div>
+<p>For your own work, give it the folder with the paper and the folder with the results. It reads JSON, JSONL, CSV and TSV files. No AI model is involved, and nothing leaves your computer.</p>
 </section>
 
-<section>
+<section id="limits">
 <h2>What it can't do</h2>
-<div>
 <ul>
 <li>It checks numbers in tables, not in sentences or figures.</li>
 <li>It misses about one mistake in four, mostly in small tables where little surrounds the number.</li>
@@ -101,8 +128,9 @@ uv run tabletrace check examples/demo/paper examples/demo/results</pre>
 <li>It reads LaTeX only, not PDF or Word.</li>
 <li>Claude labelled the test papers and nobody has checked the labels yet, so treat the accuracy figures with care.</li>
 </ul>
-</div>
 </section>
+</div>
 </main>
+<footer><span>The sample paper and its results are invented, with four problems planted in them.</span><a href="https://github.com/jovanmorisd/tabletrace">Free under the Apache 2.0 licence</a></footer>
 </body>
 </html>

@@ -15,7 +15,7 @@ and sends nothing anywhere.
 It also writes a report that shows the paper's tables with every number marked. Select one to see the file, the key and the
 single runs behind it. [Try the live demo](https://jovanmorisd.github.io/tabletrace/).
 
-[![The report for the sample paper: three wrong numbers are ringed in red, and the margin shows the five runs behind one of them](docs/report.jpg)](https://jovanmorisd.github.io/tabletrace/)
+[![The demo page: a table built as a white model. Solid numbers stand on blocks for the stored results, and 83.3 floats above its block in red](docs/demo.jpg)](https://jovanmorisd.github.io/tabletrace/)
 
 ## Use it
 
@@ -75,4 +75,5 @@ After a change to the report, write the published sample again, or a test fails:
 
     uv run tabletrace check examples/demo/paper examples/demo/results --report docs/sample-report.html
 
-Built with Claude Code. Licence: Apache-2.0.
+Built with Claude Code. Licence: Apache-2.0. The demo page includes [Three.js](docs/vendor/LICENSE-three.txt) (MIT) and the fonts
+[Jost](docs/fonts/OFL-jost.txt), also used for the 3D digits, and [Instrument Sans](docs/fonts/OFL-instrument-sans.txt) (OFL 1.1).

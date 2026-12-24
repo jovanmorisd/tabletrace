@@ -131,6 +131,24 @@ def test_published_sample_is_what_the_code_produces(demo: Check) -> None:
     )
 
 
+def test_demo_page_shows_what_the_check_found(demo: Check) -> None:
+    page = _Tags()
+    page.feed((DEMO.parents[1] / "docs/index.html").read_text(encoding="utf-8"))
+    shown = [a for _, a in page.seen if "data-stored" in a]
+    expected = [
+        {
+            "status": f.status,
+            "stored": "" if f.value is None else f"{f.value:.6g}",
+            "runs": " ".join(f"{run.value * f.link.scale:.6g}" for run in f.runs) if f.link else "",
+            "name": ", ".join(demo.names(f)),
+            "why": " ".join(filter(None, [f.sentence, f.reason])),
+        }
+        for f in demo.findings
+        if f.table == 0
+    ]
+    assert [{key: a[f"data-{key}"] for key in expected[0]} for a in shown] == expected
+
+
 def test_report_is_one_file_that_asks_for_nothing(demo: Check) -> None:
     page = render(demo)
     assert "default-src 'none'" in page
