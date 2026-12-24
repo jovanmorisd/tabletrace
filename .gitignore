@@ -6,3 +6,4 @@ __pycache__/
 .hypothesis/
 dist/
 bench/.cache/
+tabletrace-report.html
