@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from bench.projects import CACHE, folder
+from researchos.extract.numbers import PrintedNumber
 from researchos.ingest.latex import read_paper
 from researchos.ingest.results import Leaf, Results, read_results
 from researchos.link.addresses import SYSTEMS, Index
@@ -63,11 +64,10 @@ def _stored(root: Path) -> tuple[Results, list[Index]]:
     return found
 
 
-def load(path: Path) -> Paper:
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
-    root = folder(data["project"])
+def fill(links: list[dict[str, Any]]) -> dict[Place, str]:
+    """The source of every cell that the patterns cover."""
     expected: dict[Place, str] = {}
-    for link in data.get("link", []):
+    for link in links:
         filled: list[tuple[str, str, dict[str, Any]]] = [
             (r, c, {"row": row, "col": col})
             for r, row in link.get("rows", {}).items()
@@ -79,12 +79,23 @@ def load(path: Path) -> Paper:
         for r, c, words in filled:
             column, _, part = c.replace("±", ".±").partition(".")
             place = (link["table"], int(r), int(column), part.replace(".", ""))
-            assert place not in expected, f"{path.name}: {place} is labelled twice"
+            if place in expected:
+                raise ValueError(f"{place} is labelled twice")
             expected[place] = link["source"].format(**words).rstrip("/")
+    return expected
+
+
+def numbers_of(tables: list[Table]) -> dict[Place, PrintedNumber]:
+    return {(t.name, r, c, part): number for t in tables for (r, (c, part)), number in numbers_in(t).items()}
+
+
+def load(path: Path) -> Paper:
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    root = folder(data["project"])
     tables = read_paper(root / data["paper"])
-    printed = {(t.name, r, c, part) for t in tables for r, (c, part) in numbers_in(t)}
+    printed = numbers_of(tables)
     # Blocks may cover a dash or a word, which is no number to link.
-    expected = {place: source for place, source in expected.items() if place in printed}
+    expected = {place: source for place, source in fill(data.get("link", [])).items() if place in printed}
     return Paper(path.stem, tables, *_stored(root), expected)
 
 
@@ -99,11 +110,7 @@ def check(paper: Paper) -> tuple[int, list[str]]:
     by_pointer: dict[str, list[Leaf]] = {}
     for leaf in paper.results.leaves:
         by_pointer.setdefault(leaf.pointer, []).append(leaf)
-    printed = {
-        (table.name, row, col, part): number
-        for table in paper.tables
-        for (row, (col, part)), number in numbers_in(table).items()
-    }
+    printed = numbers_of(paper.tables)
     good = 0
     for place, source in paper.expected.items():
         number = printed[place]

@@ -20,7 +20,9 @@ from bench.plant import plant
 from bench.projects import folder
 from researchos.link.align import numbers_in
 
-LEFT_OUT = shutil.ignore_patterns(".git", ".fetched", ".claude", "CLAUDE.md", "AGENTS.md", "*.tex", "*.ltx")
+LEFT_OUT = shutil.ignore_patterns(
+    ".git", ".fetched", ".claude", "CLAUDE.md", "AGENTS.md", "*.tex", "*.ltx", "*.pdf"
+)
 
 
 def damage(labels: Path, to: Path) -> int:
