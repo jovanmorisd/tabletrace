@@ -8,8 +8,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from researchos.ingest.latex import read_paper
-from researchos.model import Table
+from tabletrace.ingest.latex import read_paper
+from tabletrace.model import Table
 
 
 def render(table: Table, rows: int) -> str:

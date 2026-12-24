@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from researchos.ingest.results import Leaf, read_results
+from tabletrace.ingest.results import Leaf, read_results
 
 
 def write(root: Path, files: dict[str, object]) -> Path:

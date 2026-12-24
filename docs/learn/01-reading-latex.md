@@ -21,16 +21,16 @@ still starts at the same offset, and "92.0" can no longer be mistaken for a resu
 
 ## In the code
 
-1. [`splice`](../../src/researchos/ingest/tex.py) follows `\input` and `\include`. It refuses paths outside
+1. [`splice`](../../src/tabletrace/ingest/tex.py) follows `\input` and `\include`. It refuses paths outside
    the project and files that include each other in a circle.
-2. [`hide_comments`](../../src/researchos/ingest/tex.py) blanks comments.
-   [`Source`](../../src/researchos/ingest/tex.py) maps positions back to files.
-3. [`definitions`](../../src/researchos/ingest/tex.py) collects the author's own macros and
-   [`expand`](../../src/researchos/ingest/tex.py) fills them in for reading, never in the source.
-4. [`read_tables`](../../src/researchos/ingest/latex.py) finds the environments and splits rows at `\\` and
+2. [`hide_comments`](../../src/tabletrace/ingest/tex.py) blanks comments.
+   [`Source`](../../src/tabletrace/ingest/tex.py) maps positions back to files.
+3. [`definitions`](../../src/tabletrace/ingest/tex.py) collects the author's own macros and
+   [`expand`](../../src/tabletrace/ingest/tex.py) fills them in for reading, never in the source.
+4. [`read_tables`](../../src/tabletrace/ingest/latex.py) finds the environments and splits rows at `\\` and
    cells at `&`, but only outside braces. A merged cell fills several grid places with the same
-   [`Cell`](../../src/researchos/model.py).
-5. [`find_headers`](../../src/researchos/ingest/headers.py) decides which rows and columns are labels, from
+   [`Cell`](../../src/tabletrace/model.py).
+5. [`find_headers`](../../src/tabletrace/ingest/headers.py) decides which rows and columns are labels, from
    rules such as `\midrule` and from where the numbers begin.
 
 Finding the matching brace is a counter that goes up at `{` and down at `}`. It takes time proportional to the

@@ -8,7 +8,7 @@ from math import isclose
 from pathlib import Path
 
 from bench.labels import Paper, Place, is_source, load
-from researchos.link.align import Link, link_table
+from tabletrace.link.align import Link, link_table
 
 
 def link_paper(paper: Paper) -> dict[Place, Link]:

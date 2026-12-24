@@ -23,11 +23,11 @@ from math import log2
 import numpy as np
 from numpy.typing import NDArray
 
-from researchos.extract.numbers import PrintedNumber
-from researchos.ingest.results import Leaf
-from researchos.link.addresses import SCALES, Floats, Hashes, Index, Ints, pair_hash
-from researchos.link.words import similarity
-from researchos.model import Table
+from tabletrace.extract.numbers import PrintedNumber
+from tabletrace.ingest.results import Leaf
+from tabletrace.link.addresses import SCALES, Floats, Hashes, Index, Ints, pair_hash
+from tabletrace.link.words import similarity
+from tabletrace.model import Table
 
 Part = tuple[int, str]  # a column, and which number in the cell: "", "1", ... with "±" for a spread
 Line = tuple[int, Part | None]  # a row is (r, None), a column is (-1, part)

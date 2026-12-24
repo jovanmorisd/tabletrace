@@ -44,11 +44,11 @@ text, so the command removes characters that can't be printed.
 
 ## In the code
 
-- [`check`](../../src/researchos/check.py) reads both sides, links every table and collects a
-  [`Finding`](../../src/researchos/check.py) for each number.
-- [`find_paper`](../../src/researchos/check.py) picks the main file, and asks when there are several.
-- [`render`](../../src/researchos/report.py) builds the page and the policy.
-- [`main`](../../src/researchos/cli.py) is the command, and [`summary`](../../src/researchos/cli.py) is what it prints.
+- [`check`](../../src/tabletrace/check.py) reads both sides, links every table and collects a
+  [`Finding`](../../src/tabletrace/check.py) for each number.
+- [`find_paper`](../../src/tabletrace/check.py) picks the main file, and asks when there are several.
+- [`render`](../../src/tabletrace/report.py) builds the page and the policy.
+- [`main`](../../src/tabletrace/cli.py) is the command, and [`summary`](../../src/tabletrace/cli.py) is what it prints.
 
 ## Trade-offs
 

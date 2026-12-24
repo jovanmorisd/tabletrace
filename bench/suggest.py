@@ -13,8 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
-from researchos.ingest.latex import read_paper
-from researchos.ingest.results import Leaf, read_results
+from tabletrace.ingest.latex import read_paper
+from tabletrace.ingest.results import Leaf, read_results
 
 SCALES = (1.0, 100.0, 0.01, 1000.0, 0.001)
 

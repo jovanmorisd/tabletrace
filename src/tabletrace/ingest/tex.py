@@ -14,7 +14,7 @@ from pathlib import Path
 
 from pylatexenc.latex2text import LatexNodes2Text
 
-from researchos.model import Span
+from tabletrace.model import Span
 
 MAX_SOURCE = 5_000_000  # characters in all files together
 MAX_INCLUDE_DEPTH = 10

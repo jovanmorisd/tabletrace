@@ -11,8 +11,8 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 
-from researchos.check import LABELS, Check, Finding, Status, problems
-from researchos.model import Cell, Table
+from tabletrace.check import LABELS, Check, Finding, Status, problems
+from tabletrace.model import Cell, Table
 
 _STYLE = Path(__file__).with_name("report.css").read_text(encoding="utf-8")
 _SCRIPT = Path(__file__).with_name("report.js").read_text(encoding="utf-8")

@@ -26,11 +26,11 @@ Large rounded numbers have a negative `d`: "1.5M" is known to the nearest 100,00
 
 ## In the code
 
-- [`PrintedNumber`](../../src/researchos/extract/numbers.py) keeps value, decimals, position, and any spread
+- [`PrintedNumber`](../../src/tabletrace/extract/numbers.py) keeps value, decimals, position, and any spread
   ("± 0.2") or interval beside it. Its `half_unit` and `accepts` are the two formulas above.
-- [`read_numbers`](../../src/researchos/extract/numbers.py) finds the numbers in a cell.
-- [`SCALES`](../../src/researchos/link/addresses.py) lists the unit changes we try, each with a cost.
-- [`verdict`](../../src/researchos/link/confidence.py) calls a difference of one last-place unit "rounding",
+- [`read_numbers`](../../src/tabletrace/extract/numbers.py) finds the numbers in a cell.
+- [`SCALES`](../../src/tabletrace/link/addresses.py) lists the unit changes we try, each with a cost.
+- [`verdict`](../../src/tabletrace/link/confidence.py) calls a difference of one last-place unit "rounding",
   because it usually comes from cutting digits off or rounding twice.
 
 ## Trade-offs

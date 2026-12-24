@@ -10,10 +10,10 @@ from collections.abc import Collection
 
 import numpy as np
 
-from researchos.link.addresses import SCALES, Index
-from researchos.link.align import Part, numbers_in
-from researchos.link.words import similarity
-from researchos.model import Table
+from tabletrace.link.addresses import SCALES, Index
+from tabletrace.link.align import Part, numbers_in
+from tabletrace.link.words import similarity
+from tabletrace.model import Table
 
 Spot = tuple[int, Part]
 Answer = tuple[int | None, bool]  # the entry it points to, and whether it calls the number an error

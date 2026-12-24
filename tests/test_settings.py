@@ -1,4 +1,4 @@
-from researchos.ingest.settings import identify
+from tabletrace.ingest.settings import identify
 
 
 def test_the_smallest_set_of_settings_is_chosen() -> None:

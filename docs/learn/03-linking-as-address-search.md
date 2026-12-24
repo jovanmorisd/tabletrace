@@ -46,10 +46,10 @@ position by adding and removing terms.
 
 ## In the code
 
-- [`Index`](../../src/researchos/link/addresses.py) computes the addresses with
-  [`pair_hash`](../../src/researchos/link/addresses.py), and adds averages over seeds as extra numbers.
-- [`link_table`](../../src/researchos/link/align.py) runs the loop of step 4.
-- [`similarity`](../../src/researchos/link/words.py) compares labels with names, which breaks ties between
+- [`Index`](../../src/tabletrace/link/addresses.py) computes the addresses with
+  [`pair_hash`](../../src/tabletrace/link/addresses.py), and adds averages over seeds as extra numbers.
+- [`link_table`](../../src/tabletrace/link/align.py) runs the loop of step 4.
+- [`similarity`](../../src/tabletrace/link/words.py) compares labels with names, which breaks ties between
   results that happen to be equal.
 
 ## Trade-offs

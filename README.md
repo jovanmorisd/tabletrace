@@ -1,4 +1,4 @@
-# ResearchOS
+# TableTrace
 
 Finds the numbers in a LaTeX paper that don't match the experiment results behind them.
 
@@ -6,21 +6,24 @@ You rerun an experiment, and one old number stays in Table 2. This tool reads th
 which experiment each number came from, and marks the ones that don't agree. It runs on your own computer, uses no AI model,
 and sends nothing anywhere.
 
-    $ researchos check examples/demo/paper examples/demo/results
+    $ tabletrace check examples/demo/paper examples/demo/results
     main.tex:22  Sparrow (ours), CIFAR-100
         The paper prints 83.3. The results give 82.8 (mean of 5 values). 83.3 is the highest single run.
     ...
     51 numbers in 3 tables: 3 don't match, 1 rounding, 3 unsure, 1 not found, 43 match
 
-It also writes [a report](docs/sample-report.html) that shows the paper's tables with every number marked. Select one to see
-the file, the key and the single runs behind it.
+It also writes a report that shows the paper's tables with every number marked. Select one to see the file, the key and the
+single runs behind it. [Try the live demo](https://jovanmorisd.github.io/tabletrace/).
+
+[![The report for the sample paper: three wrong numbers are ringed in red, and the margin shows the five runs behind one of them](docs/report.jpg)](https://jovanmorisd.github.io/tabletrace/)
 
 ## Use it
 
-You need Python 3.13 and [uv](https://docs.astral.sh/uv/). In this folder:
+You need Python 3.13 and [uv](https://docs.astral.sh/uv/).
 
-    uv sync
-    uv run researchos check PAPER RESULTS --report report.html
+    git clone https://github.com/jovanmorisd/tabletrace
+    cd tabletrace
+    uv run tabletrace check PAPER RESULTS --report report.html
 
 `PAPER` is a `.tex` file or the folder it is in. `RESULTS` is a folder of JSON, JSONL, CSV or TSV files. The exit code is 1
 when a number doesn't match, so it can guard a build, and 2 when the paper or the results can't be read.
@@ -70,6 +73,6 @@ Reports: [linking and baselines](docs/reports/phase-0.md), [rerun test](docs/rep
 
 After a change to the report, write the published sample again, or a test fails:
 
-    uv run researchos check examples/demo/paper examples/demo/results --report docs/sample-report.html
+    uv run tabletrace check examples/demo/paper examples/demo/results --report docs/sample-report.html
 
 Built with Claude Code. Licence: Apache-2.0.

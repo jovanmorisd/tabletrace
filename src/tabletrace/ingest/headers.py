@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from researchos.model import Cell, Table
+from tabletrace.model import Cell, Table
 
 # What authors write where a result is missing. Such cells say nothing about whether a row is a header.
 _PLACEHOLDER = re.compile(r"[-–—/.*†‡ ]+|n\.?/?a\.?|nan|oom|err(?:or)?|fail(?:ed)?|tbd|\?+", re.IGNORECASE)

@@ -6,9 +6,9 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from researchos.ingest.latex import read_paper, read_tables
-from researchos.ingest.tex import plain_text
-from researchos.model import Cell
+from tabletrace.ingest.latex import read_paper, read_tables
+from tabletrace.ingest.tex import plain_text
+from tabletrace.model import Cell
 
 SIMPLE = r"""
 \begin{table}

@@ -10,7 +10,7 @@ The tool runs on the user's own machine, so there is nothing to log in to, and u
 
 ## The command
 
-    researchos check PAPER RESULTS [--report FILE]
+    tabletrace check PAPER RESULTS [--report FILE]
 
 `PAPER` is a `.tex` file or a folder that holds one paper. `RESULTS` is a folder of JSON, JSONL, CSV or TSV files. It prints
 the problems with file and line, and writes one HTML page.

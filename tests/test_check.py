@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from researchos.check import CannotCheck, Check, check, find_paper
-from researchos.cli import main
-from researchos.report import render
+from tabletrace.check import CannotCheck, Check, check, find_paper
+from tabletrace.cli import main
+from tabletrace.report import render
 
 DEMO = Path(__file__).parents[1] / "examples/demo"
 
@@ -71,7 +71,7 @@ def test_unusable_input_is_explained(capsys: pytest.CaptureFixture[str], tmp_pat
     report = tmp_path / "r.html"
     for paper, results in ((empty, DEMO / "results"), (DEMO / "paper", empty), (tmp_path / "no", empty)):
         assert main(["check", str(paper), str(results), "--report", str(report)]) == 2
-        assert capsys.readouterr().err.startswith("researchos: ")
+        assert capsys.readouterr().err.startswith("tabletrace: ")
     assert not report.exists()
 
 
@@ -127,7 +127,7 @@ def test_report_escapes_everything_from_the_paper_and_the_results(tmp_path: Path
 def test_published_sample_is_what_the_code_produces(demo: Check) -> None:
     published = (DEMO.parents[1] / "docs/sample-report.html").read_text(encoding="utf-8")
     assert published == render(demo), (
-        "run: researchos check examples/demo/paper examples/demo/results --report docs/sample-report.html"
+        "run: tabletrace check examples/demo/paper examples/demo/results --report docs/sample-report.html"
     )
 
 

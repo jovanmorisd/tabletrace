@@ -1,6 +1,6 @@
 from bench.rerun import Stored, confirm, recheck
-from researchos.extract.numbers import read_number
-from researchos.ingest.results import Leaf
+from tabletrace.extract.numbers import read_number
+from tabletrace.ingest.results import Leaf
 
 
 def leaf(pointer: str, value: float) -> Leaf:

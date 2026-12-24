@@ -31,15 +31,15 @@ that matters for an accusation: how sure would we be of this place if this numbe
 
 ## In the code
 
-- The constants at the top of [`link_table`](../../src/researchos/link/align.py)'s module, such as
-  [`ERROR_RATE`](../../src/researchos/link/align.py), [`LABEL_BITS`](../../src/researchos/link/align.py) and
-  [`ENOUGH_TO_ACCUSE`](../../src/researchos/link/align.py).
-- [`verdict`](../../src/researchos/link/confidence.py): supported, contradicted, rounding or unsure.
+- The constants at the top of [`link_table`](../../src/tabletrace/link/align.py)'s module, such as
+  [`ERROR_RATE`](../../src/tabletrace/link/align.py), [`LABEL_BITS`](../../src/tabletrace/link/align.py) and
+  [`ENOUGH_TO_ACCUSE`](../../src/tabletrace/link/align.py).
+- [`verdict`](../../src/tabletrace/link/confidence.py): supported, contradicted, rounding or unsure.
 
 ## Trade-offs
 
 Adding bits assumes the cells are independent. They are not quite: results in one row resemble each other.
-The caps, such as [`LEAST_CHANCE`](../../src/researchos/link/align.py), keep one lucky number from deciding
+The caps, such as [`LEAST_CHANCE`](../../src/tabletrace/link/align.py), keep one lucky number from deciding
 alone. The threshold of 4 bits was chosen on the development papers and then frozen.
 
 A two-column table can be linked, but its mistakes can't be proven: take one number away, and too little

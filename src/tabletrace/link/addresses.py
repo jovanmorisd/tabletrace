@@ -17,8 +17,8 @@ from hashlib import blake2b
 import numpy as np
 from numpy.typing import NDArray
 
-from researchos.ingest.names import REPEATS, Pairs
-from researchos.ingest.results import Leaf, summaries
+from tabletrace.ingest.names import REPEATS, Pairs
+from tabletrace.ingest.results import Leaf, summaries
 
 Hashes = NDArray[np.uint64]
 Floats = NDArray[np.float64]

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ResearchOS: check a paper's numbers against its results</title>
+<title>TableTrace: check a paper's numbers against its results</title>
 <meta name="description" content="A free command-line tool that finds the numbers in a LaTeX paper that no longer match the experiment results.">
 <style>
 :root {
@@ -83,8 +83,10 @@ li { max-width: 66ch; margin-bottom: .4rem; } ul { padding-left: 1.2rem; }
 <section>
 <h2>Try it</h2>
 <div>
-<p>You need <a href="https://docs.astral.sh/uv/">uv</a> and a copy of the code. From its folder:</p>
-<pre>uv run researchos check examples/demo/paper examples/demo/results</pre>
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a> and Git. The code is <a href="https://github.com/jovanmorisd/tabletrace">on GitHub</a>, free under the Apache 2.0 licence.</p>
+<pre>git clone https://github.com/jovanmorisd/tabletrace
+cd tabletrace
+uv run tabletrace check examples/demo/paper examples/demo/results</pre>
 <p>For your own work, give it the folder with the paper and the folder with the results. It reads JSON, JSONL, CSV and TSV files.</p>
 </div>
 </section>

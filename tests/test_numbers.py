@@ -6,7 +6,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from researchos.extract.numbers import PrintedNumber, read_number, read_numbers
+from tabletrace.extract.numbers import PrintedNumber, read_number, read_numbers
 
 
 @pytest.mark.parametrize(

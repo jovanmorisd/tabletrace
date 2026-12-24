@@ -1,4 +1,4 @@
-# Learn how ResearchOS works
+# Learn how TableTrace works
 
 Each chapter covers one problem: the intuition, the maths, a worked example, a walk through the real code,
 the trade-offs, exercises, and interview questions with answers. Read them in order the first time.

@@ -2,7 +2,7 @@
 
 import pytest
 
-from researchos.ingest.names import split_names, strip_ids
+from tabletrace.ingest.names import split_names, strip_ids
 
 
 @pytest.mark.parametrize(

@@ -8,13 +8,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
-from researchos.extract.numbers import PrintedNumber
-from researchos.ingest.latex import read_paper
-from researchos.ingest.results import Leaf, Results, read_results
-from researchos.link.addresses import SYSTEMS, Index
-from researchos.link.align import ENOUGH_TO_ACCUSE, Link, link_table, numbers_in
-from researchos.link.confidence import verdict
-from researchos.model import Table
+from tabletrace.extract.numbers import PrintedNumber
+from tabletrace.ingest.latex import read_paper
+from tabletrace.ingest.results import Leaf, Results, read_results
+from tabletrace.link.addresses import SYSTEMS, Index
+from tabletrace.link.align import ENOUGH_TO_ACCUSE, Link, link_table, numbers_in
+from tabletrace.link.confidence import verdict
+from tabletrace.model import Table
 
 Status = Literal["match", "wrong", "rounding", "unsure", "not found"]
 

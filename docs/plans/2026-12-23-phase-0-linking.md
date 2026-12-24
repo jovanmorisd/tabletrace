@@ -14,7 +14,7 @@ match would be by accident.
 
 **Tech stack:** Python 3.13, uv, numpy, scipy, pylatexenc, pydantic, pytest, hypothesis, ruff, mypy.
 
-**Spec:** the approved product plan (private, `../docs/product-plan.md`), sections "How the linking
+**Spec:** the approved product plan (not public), sections "How the linking
 works" and "How we'll know it works".
 
 ## Global constraints
@@ -46,14 +46,14 @@ The inputs most likely to hurt a real user, and what should happen:
 
 | File | Responsibility |
 |---|---|
-| `src/researchos/extract/numbers.py` | printed number and its rounding range |
-| `src/researchos/ingest/latex.py` | tables as grids with source positions |
-| `src/researchos/ingest/results.py` | results folder to leaves (value, file, place in file, attributes) |
-| `src/researchos/link/addresses.py` | give every stored number an additive address, and add means over seeds ([decision](../adr/0001-link-whole-tables-with-additive-addresses.md)) |
-| `src/researchos/link/labels.py` | how alike two labels are |
-| `src/researchos/link/align.py` | find the pivot that explains a table |
-| `src/researchos/link/confidence.py` | how unlikely a match is by accident |
-| `src/researchos/cli.py` | `researchos link PAPER RESULTS` |
+| `src/tabletrace/extract/numbers.py` | printed number and its rounding range |
+| `src/tabletrace/ingest/latex.py` | tables as grids with source positions |
+| `src/tabletrace/ingest/results.py` | results folder to leaves (value, file, place in file, attributes) |
+| `src/tabletrace/link/addresses.py` | give every stored number an additive address, and add means over seeds ([decision](../adr/0001-link-whole-tables-with-additive-addresses.md)) |
+| `src/tabletrace/link/labels.py` | how alike two labels are |
+| `src/tabletrace/link/align.py` | find the pivot that explains a table |
+| `src/tabletrace/link/confidence.py` | how unlikely a match is by accident |
+| `src/tabletrace/cli.py` | `tabletrace link PAPER RESULTS` |
 | `bench/labels.py`, `bench/real/*.toml` | hand-made answers for real projects |
 | `bench/synthetic.py` | generated projects with planted errors |
 | `bench/baselines.py`, `bench/score.py`, `bench/__main__.py` | comparisons and scores |
@@ -123,7 +123,7 @@ cell a `CellLink(source, scale, bits, status)` with status `supported`, `contrad
 
 ### Task 7: Benchmark and command line
 
-**Produces:** `uv run python -m bench run`, `uv run researchos link PAPER RESULTS`.
+**Produces:** `uv run python -m bench run`, `uv run tabletrace link PAPER RESULTS`.
 
 - [ ] Failing tests: scoring arithmetic on a hand-worked example; every planted error changes the printed
   value; the generator is reproducible from its seed.

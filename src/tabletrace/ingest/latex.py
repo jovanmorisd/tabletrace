@@ -13,9 +13,9 @@ from dataclasses import dataclass, replace
 from itertools import pairwise
 from pathlib import Path
 
-from researchos.extract.numbers import read_numbers
-from researchos.ingest.headers import find_headers, panel_starts, text_of
-from researchos.ingest.tex import (
+from tabletrace.extract.numbers import read_numbers
+from tabletrace.ingest.headers import find_headers, panel_starts, text_of
+from tabletrace.ingest.tex import (
     MAX_SOURCE,
     ROW_END,
     TABULAR_ARGS,
@@ -29,7 +29,7 @@ from researchos.ingest.tex import (
     plain_text,
     splice,
 )
-from researchos.model import Cell, Span, Table
+from tabletrace.model import Cell, Span, Table
 
 MAX_WIDTH = 200
 

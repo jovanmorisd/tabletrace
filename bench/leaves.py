@@ -7,7 +7,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from researchos.ingest.results import read_results
+from tabletrace.ingest.results import read_results
 
 
 def main() -> None:

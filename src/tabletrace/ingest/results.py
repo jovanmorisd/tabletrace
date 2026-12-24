@@ -24,9 +24,9 @@ from typing import Any
 
 import numpy as np
 
-from researchos.extract.numbers import read_numbers
-from researchos.ingest.names import REPEATS, Pairs, split_names
-from researchos.ingest.settings import Scalar, identify
+from tabletrace.extract.numbers import read_numbers
+from tabletrace.ingest.names import REPEATS, Pairs, split_names
+from tabletrace.ingest.settings import Scalar, identify
 
 MAX_FILE = 64_000_000  # bytes
 MAX_NUMBERS = 200_000  # in one file

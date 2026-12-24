@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from researchos.ingest.latex import read_tables
-from researchos.ingest.results import read_results
-from researchos.link.addresses import SYSTEMS, Index
-from researchos.link.align import Link, link_table
-from researchos.link.confidence import verdicts
-from researchos.link.words import similarity
+from tabletrace.ingest.latex import read_tables
+from tabletrace.ingest.results import read_results
+from tabletrace.link.addresses import SYSTEMS, Index
+from tabletrace.link.align import Link, link_table
+from tabletrace.link.confidence import verdicts
+from tabletrace.link.words import similarity
 
 METHODS = ("resnet", "vit", "mixer", "convnext", "swin")
 DATASETS = ("cifar10", "cifar100", "svhn", "food101")

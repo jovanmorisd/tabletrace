@@ -19,14 +19,14 @@ from pathlib import Path
 from typing import Any
 
 from bench.projects import CACHE, folder
-from researchos.extract.numbers import PrintedNumber
-from researchos.ingest.latex import read_paper
-from researchos.ingest.results import Leaf, Results, read_results
-from researchos.link.addresses import SYSTEMS, Index
-from researchos.link.align import numbers_in
-from researchos.model import Table
+from tabletrace.extract.numbers import PrintedNumber
+from tabletrace.ingest.latex import read_paper
+from tabletrace.ingest.results import Leaf, Results, read_results
+from tabletrace.link.addresses import SYSTEMS, Index
+from tabletrace.link.align import numbers_in
+from tabletrace.model import Table
 
-SOURCE = Path(__file__).parents[1] / "src/researchos"
+SOURCE = Path(__file__).parents[1] / "src/tabletrace"
 SCALES = (1.0, 100.0, 0.01, 1000.0, 0.001, 1e-6)
 
 Place = tuple[str, int, int, str]  # table, row, column, and which number: "" first, "1" second, "±" spread

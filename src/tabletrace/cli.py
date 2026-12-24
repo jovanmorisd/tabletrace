@@ -1,4 +1,4 @@
-"""The command: `researchos check PAPER RESULTS`."""
+"""The command: `tabletrace check PAPER RESULTS`."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from researchos.check import LABELS, CannotCheck, Check, check, problems
-from researchos.report import render
+from tabletrace.check import LABELS, CannotCheck, Check, check, problems
+from tabletrace.report import render
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="researchos",
+        prog="tabletrace",
         description="Checks the numbers in a LaTeX paper against the experiment results behind them.",
     )
     command = parser.add_subparsers(required=True).add_parser(
@@ -27,7 +27,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     command.add_argument(
         "--report",
         type=Path,
-        default=Path("researchos-report.html"),
+        default=Path("tabletrace-report.html"),
         help="where to write the report (default: %(default)s)",
     )
     args = parser.parse_args(arguments)
@@ -37,7 +37,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         found = check(args.paper, args.results)
         args.report.write_text(render(found), encoding="utf-8", newline="\n")
     except (CannotCheck, OSError) as error:
-        print(f"researchos: {error}", file=sys.stderr)
+        print(f"tabletrace: {error}", file=sys.stderr)
         return 2
     print(summary(found))
     print(f"\nReport: {args.report}")

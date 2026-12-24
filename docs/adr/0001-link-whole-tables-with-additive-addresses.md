@@ -23,7 +23,7 @@ holds for any nesting. Finding the experiment behind a table becomes finding one
 The search votes for offsets that explain several cells, grows a block one line at a time, and scores
 it in bits: evidence from matching cells and labels, minus the cost of the choices made.
 
-Code: `src/researchos/link/addresses.py`, `align.py`, `words.py`, `confidence.py`.
+Code: `src/tabletrace/link/addresses.py`, `align.py`, `words.py`, `confidence.py`.
 
 ## Consequences
 

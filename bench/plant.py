@@ -12,9 +12,9 @@ import copy
 import random
 from dataclasses import replace
 
-from researchos.extract.numbers import PrintedNumber, read_number
-from researchos.link.align import Part, numbers_in
-from researchos.model import Table
+from tabletrace.extract.numbers import PrintedNumber, read_number
+from tabletrace.link.align import Part, numbers_in
+from tabletrace.model import Table
 
 KINDS = ("typo", "neighbour", "swap", "drift")
 Spot = tuple[int, Part]

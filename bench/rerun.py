@@ -27,10 +27,10 @@ from typing import Any
 from bench.damage import LEFT_OUT, damage
 from bench.labels import SCALES, Paper, Place, fill, is_source, load, numbers_of
 from bench.projects import CACHE, folder
-from researchos.extract.numbers import PrintedNumber
-from researchos.ingest.latex import read_paper
-from researchos.ingest.results import Leaf, read_results
-from researchos.model import Table
+from tabletrace.extract.numbers import PrintedNumber
+from tabletrace.ingest.latex import read_paper
+from tabletrace.ingest.results import Leaf, read_results
+from tabletrace.model import Table
 
 RERUNS = 3
 SECRET = CACHE.parent / "rerun_answers"

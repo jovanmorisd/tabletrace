@@ -17,8 +17,8 @@ from bench.baselines import alone, labelled
 from bench.labels import Paper, Place, is_source, load
 from bench.plant import plant
 from bench.tryout import judge
-from researchos.link.align import link_table, numbers_in
-from researchos.link.confidence import verdict
+from tabletrace.link.align import link_table, numbers_in
+from tabletrace.link.confidence import verdict
 
 
 def score(path: Path, rounds: int, baselines: bool = True) -> Counter[str]:

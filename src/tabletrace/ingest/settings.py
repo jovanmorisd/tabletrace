@@ -15,7 +15,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
-from researchos.ingest.names import REPEATS, Pairs, split_names, strip_ids
+from tabletrace.ingest.names import REPEATS, Pairs, split_names, strip_ids
 
 Scalar = str | int | float | bool | None
 
