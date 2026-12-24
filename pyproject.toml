@@ -3,6 +3,7 @@ name = "tabletrace"
 version = "0.0.1"
 description = "Checks the numbers in a LaTeX paper against the experiment results behind them."
 readme = "README.md"
+authors = [{ name = "Jovan Moris D" }]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"

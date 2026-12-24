@@ -75,5 +75,5 @@ After a change to the report, write the published sample again, or a test fails:
 
     uv run tabletrace check examples/demo/paper examples/demo/results --report docs/sample-report.html
 
-Built with Claude Code. Licence: Apache-2.0. The demo page includes [Three.js](docs/vendor/LICENSE-three.txt) (MIT) and the fonts
+Developed by [Jovan Moris D](https://github.com/jovanmorisd). Licence: Apache-2.0. The demo page includes [Three.js](docs/vendor/LICENSE-three.txt) (MIT) and the fonts
 [Jost](docs/fonts/OFL-jost.txt), also used for the 3D digits, and [Instrument Sans](docs/fonts/OFL-instrument-sans.txt) (OFL 1.1).
