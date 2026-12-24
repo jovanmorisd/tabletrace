@@ -1,0 +1,7 @@
+[
+ {"table": "tab:arms", "row": 4, "col": 2, "printed": "0.802", "stored": 0.7565859394076639},
+ {"table": "tab:arms", "row": 6, "col": 2, "printed": "0.715", "stored": 0.7176130387420462},
+ {"table": "tab:arms", "row": 10, "col": 1, "printed": "0.0167", "stored": 0.016807750240320336},
+ {"table": "tab:contrasts", "row": 5, "col": 2, "printed": "+0.2551", "stored": 0.25893749574314623},
+ {"table": "tab:contrasts", "row": 5, "col": 2, "printed": "+0.3057", "stored": 0.3039392282588719}
+]

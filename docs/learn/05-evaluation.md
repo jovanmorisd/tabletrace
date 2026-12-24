@@ -44,6 +44,20 @@ uncertainty is larger.
 - [`alone`](../../bench/baselines.py) and [`labelled`](../../bench/baselines.py) are the simple baselines.
 - [`score`](../../bench/score.py) puts it together.
 
+## The baseline that changed the decision
+
+Phase 0 compared the linker with an agent that audits a paper. The [rerun test](../reports/2026-12-24-rerun-test.md) added
+the strongest rival we could think of: the same agent, asked once for a script. It did as well as our stored links, and
+found stale numbers in cells that our links did not cover.
+
+Two habits made that visible. The **rules came first**: which result leads to which decision was committed before any
+agent ran, so a disappointing result could not be explained away. And the **measuring tool was tested on a known answer**:
+[`score`](../../bench/rerun.py) was first given perfect links. It reported five false alarms, which led to a bug in
+[`confirm`](../../bench/rerun.py) and not in the links.
+
+When every contestant scores 100%, the test has hit a *ceiling*: it can't rank them any more. It can still answer "is ours
+clearly better?", and here the answer was no.
+
 ## Trade-offs
 
 Planted mistakes are easy to count, but only as realistic as our idea of how people go wrong. The labels are

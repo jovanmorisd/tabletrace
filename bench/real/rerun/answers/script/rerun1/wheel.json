@@ -1,0 +1,100 @@
+[
+ {
+  "table": "tab:conv",
+  "row": 3,
+  "col": 2,
+  "printed": "146.0",
+  "stored": 147.261634504492
+ },
+ {
+  "table": "tab:conv",
+  "row": 3,
+  "col": 4,
+  "printed": "+298",
+  "stored": 301.22870591916626
+ },
+ {
+  "table": "tab:conv",
+  "row": 3,
+  "col": 5,
+  "printed": "+0.59",
+  "stored": -0.28631659964302425
+ },
+ {
+  "table": "tab:conv",
+  "row": 3,
+  "col": 6,
+  "printed": "2.10",
+  "stored": null
+ },
+ {
+  "table": "tab:conv",
+  "row": 9,
+  "col": 2,
+  "printed": "129.5",
+  "stored": 129.201
+ },
+ {
+  "table": "tab:conv",
+  "row": 9,
+  "col": 4,
+  "printed": "+332",
+  "stored": 331.4177908374516
+ },
+ {
+  "table": "tab:conv",
+  "row": 9,
+  "col": 5,
+  "printed": "+5.67",
+  "stored": 5.933132612492938
+ },
+ {
+  "table": "tab:conv",
+  "row": 9,
+  "col": 6,
+  "printed": "1.13",
+  "stored": 1.1121937120289687
+ },
+ {
+  "table": "tab:cv",
+  "row": 2,
+  "col": 2,
+  "printed": "0.956",
+  "stored": 0.924033312923385
+ },
+ {
+  "table": "tab:cv",
+  "row": 2,
+  "col": 3,
+  "printed": "0.979",
+  "stored": 1.00740337382316
+ },
+ {
+  "table": "tab:cv",
+  "row": 2,
+  "col": 4,
+  "printed": "0.993",
+  "stored": 0.997156587635024
+ },
+ {
+  "table": "tab:cv",
+  "row": 2,
+  "col": 5,
+  "printed": "0.996",
+  "stored": 0.993518535034242
+ },
+ {
+  "table": "tab:cv",
+  "row": 2,
+  "col": 6,
+  "printed": "3.1",
+  "stored": 0.0317524456453737
+ },
+ {
+  "table": "tab:cv",
+  "row": 2,
+  "col": 7,
+  "printed": "93.6",
+  "stored": 0.960178386445137
+ }
+]

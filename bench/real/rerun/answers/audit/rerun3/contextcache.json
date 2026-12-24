@@ -1,0 +1,13 @@
+[
+{"table": "tab:main-results", "row": 2, "col": 2, "printed": "0.850", "stored": 0.9},
+{"table": "tab:main-results", "row": 3, "col": 2, "printed": "0.850", "stored": 0.9},
+{"table": "tab:main-results", "row": 3, "col": 4, "printed": "0.550", "stored": 0.58},
+{"table": "tab:main-results", "row": 8, "col": 2, "printed": "0.850", "stored": 0.9},
+{"table": "tab:main-results", "row": 8, "col": 3, "printed": "0.676", "stored": 0.7125896904246655},
+{"table": "tab:main-results", "row": 8, "col": 4, "printed": "0.550", "stored": 0.58},
+{"table": "tab:main-results", "row": 9, "col": 2, "printed": "0.850", "stored": 0.9},
+{"table": "tab:main-results", "row": 9, "col": 3, "printed": "0.676", "stored": 0.7125896904246655},
+{"table": "tab:main-results", "row": 9, "col": 4, "printed": "0.550", "stored": 0.58},
+{"table": "tab:main-results", "row": 9, "col": 8, "printed": "1648", "stored": 1600.5034037700705},
+{"table": "tab:main-results", "row": 9, "col": 9, "printed": "10386", "stored": 10414.489577376618}
+]

@@ -1,0 +1,10 @@
+[
+{"table": "tab:official", "row": 12, "col": 2, "printed": "0.993186", "stored": 1.000867},
+{"table": "tab:official", "row": 12, "col": 3, "printed": "0.999767", "stored": 0.996796},
+{"table": "tab:official", "row": 12, "col": 4, "printed": "0.011510", "stored": 0.01128},
+{"table": "tab:official", "row": 12, "col": 5, "printed": "0.975366", "stored": 0.989123},
+{"table": "tab:screens", "row": 1, "col": 7, "printed": "0.993186", "stored": 1.000867},
+{"table": "tab:mast", "row": 4, "col": 3, "printed": "0.935922", "stored": 0.897009},
+{"table": "tab:mast", "row": 4, "col": 4, "printed": "0.372570", "stored": 0.35138},
+{"table": "tab:mast", "row": 4, "col": 5, "printed": "0.260645", "stored": 0.274476}
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "table": "tab:official",
+  "row": 2,
+  "col": 2,
+  "printed": "0.991639",
+  "stored": 1.021223
+ },
+ {
+  "table": "tab:official",
+  "row": 2,
+  "col": 3,
+  "printed": "0.999730",
+  "stored": 0.99239
+ },
+ {
+  "table": "tab:official",
+  "row": 2,
+  "col": 4,
+  "printed": "0.012340",
+  "stored": 0.01241
+ },
+ {
+  "table": "tab:official",
+  "row": 2,
+  "col": 5,
+  "printed": "0.968326",
+  "stored": 0.965954
+ }
+]

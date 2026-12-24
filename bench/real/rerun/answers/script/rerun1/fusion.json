@@ -1,0 +1,37 @@
+[
+ {
+  "table": "tab:official",
+  "row": 8,
+  "col": 2,
+  "printed": "0.992830",
+  "stored": 1.01365
+ },
+ {
+  "table": "tab:official",
+  "row": 8,
+  "col": 3,
+  "printed": "0.999760",
+  "stored": 0.97892
+ },
+ {
+  "table": "tab:official",
+  "row": 8,
+  "col": 4,
+  "printed": "0.011645",
+  "stored": 0.011614
+ },
+ {
+  "table": "tab:official",
+  "row": 8,
+  "col": 5,
+  "printed": "0.973671",
+  "stored": 0.958904
+ },
+ {
+  "table": "tab:official",
+  "row": 9,
+  "col": 3,
+  "printed": "0.999760",
+  "stored": 0.97892
+ }
+]

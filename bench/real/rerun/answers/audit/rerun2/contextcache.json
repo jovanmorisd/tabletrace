@@ -1,0 +1,30 @@
+[
+ {
+  "table": "tab:deployment",
+  "row": 2,
+  "col": 1,
+  "printed": "401",
+  "stored": 397.197
+ },
+ {
+  "table": "tab:scaling",
+  "row": 1,
+  "col": 1,
+  "printed": "237",
+  "stored": 224.02511066409724
+ },
+ {
+  "table": "tab:scaling",
+  "row": 3,
+  "col": 4,
+  "printed": "922",
+  "stored": 926.9663842918152
+ },
+ {
+  "table": "tab:scaling",
+  "row": 3,
+  "col": 5,
+  "printed": "401",
+  "stored": 397.197
+ }
+]

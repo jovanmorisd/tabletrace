@@ -1,0 +1,37 @@
+[
+ {
+  "table": "tab:arms",
+  "row": 4,
+  "col": 2,
+  "printed": "0.802",
+  "stored": 0.7998452028050779
+ },
+ {
+  "table": "tab:arms",
+  "row": 11,
+  "col": 2,
+  "printed": "0.478",
+  "stored": 0.49779253107705185
+ },
+ {
+  "table": "tab:contrasts",
+  "row": 2,
+  "col": 1,
+  "printed": "+0.4893",
+  "stored": 0.5145715601475833
+ },
+ {
+  "table": "tab:contrasts",
+  "row": 3,
+  "col": 2,
+  "printed": "+0.2430",
+  "stored": 0.2406579123562632
+ },
+ {
+  "table": "tab:contrasts",
+  "row": 3,
+  "col": 2,
+  "printed": "+0.2753",
+  "stored": 0.27638579544920133
+ }
+]

@@ -85,6 +85,9 @@ What an agent does not give is a lasting record. So:
 3. **Ask researchers before building more.** Whether they want this is now the largest unknown. The
    [questions](../questions-for-researchers.md) are ready.
 
+**Update, 24 December:** the test below was run, and stored links did not come out ahead. See the
+[rerun test](2026-12-24-rerun-test.md).
+
 The next test should be small: let an agent propose links for a few papers, verify them by code, and measure how many
 numbers end up linked and what a re-check costs. If a plain agent with a good prompt still does as well over
 several reruns, this product should not be built in this form.

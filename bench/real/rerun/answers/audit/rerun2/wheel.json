@@ -1,0 +1,135 @@
+[
+ {
+  "table": "tab:conv",
+  "row": 3,
+  "col": 3,
+  "printed": "146.8",
+  "stored": 146.42
+ },
+ {
+  "table": "tab:conv",
+  "row": 3,
+  "col": 5,
+  "printed": "+0.59",
+  "stored": 0.305992
+ },
+ {
+  "table": "tab:conv",
+  "row": 3,
+  "col": 6,
+  "printed": "2.10",
+  "stored": 2.38852
+ },
+ {
+  "table": "tab:conv",
+  "row": 6,
+  "col": 2,
+  "printed": "101.3",
+  "stored": 96.367881
+ },
+ {
+  "table": "tab:conv",
+  "row": 6,
+  "col": 4,
+  "printed": "+141",
+  "stored": 129.556649
+ },
+ {
+  "table": "tab:conv",
+  "row": 6,
+  "col": 5,
+  "printed": "+0.37",
+  "stored": 5.477744
+ },
+ {
+  "table": "tab:conv",
+  "row": 6,
+  "col": 6,
+  "printed": "2.20",
+  "stored": 1.012968
+ },
+ {
+  "table": "tab:conv",
+  "row": 9,
+  "col": 3,
+  "printed": "136.9",
+  "stored": 139.003822
+ },
+ {
+  "table": "tab:conv",
+  "row": 9,
+  "col": 5,
+  "printed": "+5.67",
+  "stored": 7.31897
+ },
+ {
+  "table": "tab:conv",
+  "row": 9,
+  "col": 6,
+  "printed": "1.13",
+  "stored": 1.021354
+ },
+ {
+  "table": "tab:conv",
+  "row": 12,
+  "col": 2,
+  "printed": "128.8",
+  "stored": 124.852727
+ },
+ {
+  "table": "tab:conv",
+  "row": 12,
+  "col": 4,
+  "printed": "+174",
+  "stored": 165.666709
+ },
+ {
+  "table": "tab:conv",
+  "row": 12,
+  "col": 5,
+  "printed": "+2.70",
+  "stored": 5.936013
+ },
+ {
+  "table": "tab:conv",
+  "row": 12,
+  "col": 6,
+  "printed": "1.37",
+  "stored": 1.021403
+ },
+ {
+  "table": "tab:calib",
+  "row": 2,
+  "col": 1,
+  "printed": "136.9",
+  "stored": 139.003822
+ },
+ {
+  "table": "tab:calib",
+  "row": 2,
+  "col": 2,
+  "printed": "195.4",
+  "stored": 202.86437
+ },
+ {
+  "table": "tab:calib",
+  "row": 2,
+  "col": 4,
+  "printed": "146.8",
+  "stored": 146.42
+ },
+ {
+  "table": "tab:calib",
+  "row": 2,
+  "col": 5,
+  "printed": "110.3",
+  "stored": 111.169672
+ },
+ {
+  "table": "tab:calib",
+  "row": 2,
+  "col": 6,
+  "printed": "1.33",
+  "stored": 1.336255
+ }
+]

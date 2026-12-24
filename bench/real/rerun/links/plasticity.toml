@@ -1,0 +1,16 @@
+[[link]]
+table = "tab:l5b"
+source = "results/l5b_cross_world.json#/cell_means/J_{cell}"
+cells = { "1,1" = "RR", "1,2" = "RS", "2,1" = "SR", "2,2" = "SS" }
+
+[[link]]
+table = "tab:arms"
+source = "results/confirmatory/exp001_confirmatory_summary.json#/summaries/{row}/{col}/mean"
+rows = { 1 = "ORACLE", 2 = "LEARNED", 3 = "HEURISTIC_EXT", 4 = "HEURISTIC", 5 = "PRIVILEGED_TASKID", 6 = "CAPACITY_MATCHED_EPISODIC", 7 = "RANDOM_MATCHED", 8 = "ALL_FAST", 9 = "ALL_SLOW", 10 = "SHUFFLE_TRAINED", 11 = "ALL_EPISODIC", 12 = "ALL_IGNORE" }
+cols = { 1 = "objective", 2 = "task_utility", 3 = "forgetting" }
+
+[[link]]
+table = "tab:contrasts"
+source = "results/confirmatory/exp001_confirmatory_summary.json#/contrasts/{row}/{col}"
+rows = { 1 = "K1  LEARNED - HEURISTIC_EXT", 2 = "K2  LEARNED - SHUFFLE_TRAINED", 3 = "K7  LEARNED - CAPACITY_MATCHED", 4 = "K9  PRIVILEGED_TASKID - HEURISTIC", 5 = "    LEARNED - RANDOM_MATCHED (secondary)", 6 = "    ORACLE - LEARNED (headroom)" }
+cols = { 1 = "mean_diff", 2 = "ci95/0", "2.1" = "ci95/1" }

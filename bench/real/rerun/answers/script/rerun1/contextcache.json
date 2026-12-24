@@ -1,0 +1,37 @@
+[
+ {
+  "table": "tab:main-results",
+  "row": 1,
+  "col": 3,
+  "printed": "0.667",
+  "stored": 0.6430134154773572
+ },
+ {
+  "table": "tab:main-results",
+  "row": 1,
+  "col": 7,
+  "printed": "1731",
+  "stored": 1768.3693336255087
+ },
+ {
+  "table": "tab:main-results",
+  "row": 1,
+  "col": 8,
+  "printed": "140",
+  "stored": 140.56635639089365
+ },
+ {
+  "table": "tab:main-results",
+  "row": 1,
+  "col": 9,
+  "printed": "7654",
+  "stored": 7684.047293953883
+ },
+ {
+  "table": "tab:scaling",
+  "row": 1,
+  "col": 2,
+  "printed": "120",
+  "stored": 119.08767374381834
+ }
+]
