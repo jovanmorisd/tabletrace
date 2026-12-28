@@ -2,6 +2,10 @@
 
 Finds the numbers in a LaTeX paper that don't match the experiment results behind them.
 
+[![Cover of the launch video: the table as a white model, with 83.3 in red above its block, and the words Find the number that doesn't fit](docs/launch.jpg)](https://jovanmorisd.github.io/tabletrace/launch.mp4)
+
+[Watch the 23-second video](https://jovanmorisd.github.io/tabletrace/launch.mp4), with sound.
+
 You rerun an experiment, and one old number stays in Table 2. This tool reads the paper and the result files, works out
 which experiment each number came from, and marks the ones that don't agree. It runs on your own computer, uses no AI model,
 and sends nothing anywhere.
